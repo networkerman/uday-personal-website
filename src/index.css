@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,149 +6,104 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Raycast Surface Ladder */
+    --canvas: 7 8 10;
+    --surface: 13 13 13;
+    --surface-elevated: 16 17 17;
+    --surface-card: 18 18 18;
+    --hairline: 36 39 40;
+    --hairline-strong: 255 255 255;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Text */
+    --ink: 244 244 246;
+    --body: 205 205 205;
+    --mute: 156 156 157;
+    --on-dark: 255 255 255;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* shadcn/ui compat */
+    --background: 7 8 10;
+    --foreground: 244 244 246;
+    --card: 13 13 13;
+    --card-foreground: 244 244 246;
+    --popover: 13 13 13;
+    --popover-foreground: 244 244 246;
+    --primary: 255 255 255;
+    --primary-foreground: 0 0 0;
+    --secondary: 16 17 17;
+    --secondary-foreground: 255 255 255;
+    --muted: 13 13 13;
+    --muted-foreground: 156 156 157;
+    --accent: 13 13 13;
+    --accent-foreground: 255 255 255;
+    --destructive: 255 97 97;
+    --destructive-foreground: 255 255 255;
+    --border: 36 39 40;
+    --input: 16 17 17;
+    --ring: 255 255 255;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --radius: 8px;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --sidebar-background: 13 13 13;
+    --sidebar-foreground: 244 244 246;
+    --sidebar-primary: 255 255 255;
+    --sidebar-primary-foreground: 0 0 0;
+    --sidebar-accent: 16 17 17;
+    --sidebar-accent-foreground: 255 255 255;
+    --sidebar-border: 36 39 40;
+    --sidebar-ring: 255 255 255;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-    
-    /* Custom Cosmic Orange Theme */
-    --electric-blue: 25 100% 50%;      /* cosmic orange */
-    --electric-blue-light: 25 100% 70%; /* lighter cosmic orange */
-    --electric-blue-dark: 25 100% 40%;  /* darker cosmic orange */
-    
-    /* New Button Colors */
-    --button-bg: 230 128 85;           /* rgb(230,128,85) - orange background */
-    --button-text: 230 128 85;         /* rgb(230,128,85) - orange text for better visibility */
-
-    /* Base theme tokens - Cosmic Orange Primary */
-    --bg: 255 248 240;       /* Very light cosmic orange background */
-    --surface: 255 252 248;  /* Warm white with cosmic orange tint */
-    --text: 20 15 10;        /* Warm dark brown */
-    --subt: 80 60 40;        /* Warm medium brown */
-    --accent: 255 140 0;     /* Cosmic Orange - iPhone 17 Pro */
-    --ring: 255 140 0;       /* Cosmic Orange for focus */
-    --glass: 255 248 240;    /* Cosmic orange tinted glass */
-    color-scheme: light;
-  }
-
-  .dark {
-    /* ... keep existing code (dark mode variables) */
-  }
-
-  /* ===== Premium Dark Themes (switch these via [data-theme="<name>"]) ===== */
-
-  /* 1) cosmic-dark — deep black with cosmic orange accent */
-  [data-theme="cosmic-dark"] {
-    --bg: 5 5 8;            /* deep black */
-    --surface: 12 12 16;    /* card panels */
-    --text: 245 245 245;    /* bright white */
-    --subt: 180 180 180;    /* subtle text */
-    --accent: 255 140 0;    /* cosmic orange */
-    --ring: 255 140 0;
-    --glass: 15 15 20;
     color-scheme: dark;
   }
 
-  /* 2) cosmic-graphite — warm dark gray + cosmic orange */
-  [data-theme="cosmic-graphite"] {
-    --bg: 15 15 18;
-    --surface: 25 25 30;
-    --text: 240 240 240;
-    --subt: 160 160 160;
-    --accent: 255 140 0;    /* cosmic orange */
-    --ring: 255 140 0;
-    --glass: 20 20 25;
-    color-scheme: dark;
+  * {
+    @apply border-border;
   }
 
-  /* 3) cosmic-amoled — pure black w/ cosmic orange (for OLED pop) */
-  [data-theme="cosmic-amoled"] {
-    --bg: 0 0 0;
-    --surface: 8 8 8;
-    --text: 250 250 250;
-    --subt: 170 170 170;
-    --accent: 255 140 0;    /* cosmic orange */
-    --ring: 255 140 0;
-    --glass: 5 5 5;
-    color-scheme: dark;
-  }
-
-  /* 4) cosmic-light — light mode with cosmic orange */
-  [data-theme="cosmic-light"] {
-    --bg: 248 248 250;
-    --surface: 255 255 255;
-    --text: 20 20 20;
-    --subt: 100 100 100;
-    --accent: 255 140 0;    /* cosmic orange */
-    --ring: 255 140 0;
-    --glass: 255 255 255;
-    color-scheme: light;
-  }
-  
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  
-  ::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.1);
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(45deg, rgb(var(--accent)), rgb(var(--electric-blue-light)));
-    border-radius: 10px;
-  }
-  
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-bg text-text antialiased;
+    @apply text-body antialiased;
+    font-feature-settings: "calt", "kern", "liga", "ss03";
+    background-color: #08090b;
+    background-image:
+      radial-gradient(ellipse 800px 600px at 20% -10%, rgba(255,140,0,0.04), transparent),
+      radial-gradient(ellipse 600px 500px at 80% 20%, rgba(255,87,87,0.03), transparent),
+      radial-gradient(ellipse 500px 400px at 50% 50%, rgba(255,140,0,0.02), transparent);
   }
 
-  /* Focus rings with cosmic orange */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-medium tracking-tight text-ink;
+  }
+
+  a {
+    @apply text-on-dark;
+  }
+
   *:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.4);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
     border-radius: 8px;
   }
 
-  /* Motion accessibility */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #07080a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #242728;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #434345;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * {
       animation-duration: 0.001ms !important;
@@ -159,94 +114,70 @@
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground font-sora;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-montserrat font-bold tracking-tight;
-  }
-}
-
 @layer components {
-  .glass-card {
-    @apply bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl shadow-lg;
+  /* Raycast-style card — hairline border, no shadow */
+  .card-raycast {
+    @apply bg-surface border border-hairline rounded-lg p-xl;
   }
 
-  /* Glassmorphism utility with new button colors */
-  .glass {
-    background: linear-gradient(to bottom right,
-      rgba(230, 128, 85, 0.1),
-      rgba(255, 255, 255, 0.6),
-      rgba(230, 128, 85, 0.05));
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(230, 128, 85, 0.2);
-    box-shadow: 0 8px 24px rgba(230, 128, 85, 0.15);
-    border-radius: 16px;
+  .card-raycast-elevated {
+    @apply bg-surface-elevated border border-hairline rounded-lg p-xl;
   }
-  
+
+  /* White CTA pill — with orange glow */
+  .btn-primary-raycast {
+    @apply bg-primary text-primary-foreground font-medium text-sm px-4 py-2 h-9 rounded-md inline-flex items-center justify-center transition-all;
+    box-shadow: 0 0 20px rgba(255,140,0,0.3), 0 0 40px rgba(255,140,0,0.1);
+  }
+
+  .btn-primary-raycast:hover {
+    @apply bg-primary-pressed;
+    box-shadow: 0 0 30px rgba(255,140,0,0.5), 0 0 60px rgba(255,140,0,0.2);
+    transform: translateY(-1px);
+  }
+
+  /* Secondary transparent button */
+  .btn-secondary-raycast {
+    @apply bg-transparent text-on-dark font-medium text-sm px-4 py-2 h-9 rounded-md inline-flex items-center justify-center transition-all;
+  }
+
+  .btn-secondary-raycast:hover {
+    @apply bg-surface-elevated;
+    box-shadow: 0 0 15px rgba(255,140,0,0.1);
+  }
+
+  /* Card glow on hover */
+  .card-glow:hover {
+    box-shadow: 0 0 30px rgba(255,140,0,0.08), 0 0 60px rgba(255,140,0,0.04);
+  }
+
+  /* Section container */
   .section-container {
-    @apply max-w-7xl mx-auto px-4 py-16 sm:px-6 md:py-24 lg:px-8;
+    @apply max-w-[1240px] mx-auto px-6 py-section md:px-12;
   }
-  
-  .text-gradient {
-    @apply bg-gradient-to-r from-accent via-electric-blue-light to-electric-blue bg-clip-text text-transparent;
+
+  /* Raycast keycap style */
+  .keycap {
+    @apply inline-flex items-center justify-center bg-surface-card border border-hairline rounded-xs px-1.5 h-5 text-xs text-body;
+    font-feature-settings: "calt", "kern", "liga", "ss03";
+    background: linear-gradient(180deg, #121212 0%, #0d0d0d 100%);
   }
-  
-  .hover-scale {
-    @apply transition-transform duration-300 hover:scale-105;
+
+  /* Hero red stripe gradient */
+  .hero-stripe-gradient {
+    background: linear-gradient(
+      135deg,
+      #ff5757 0%,
+      #a1131a 100%
+    );
   }
-  
-  .btn-primary {
-    @apply px-6 py-3 bg-accent text-white rounded-md font-medium transition-all hover:bg-accent/90 shadow-md hover:shadow-accent/30;
+
+  /* Surface input */
+  .input-raycast {
+    @apply bg-surface-elevated border border-hairline rounded-md px-3 py-2 h-9 text-sm text-on-dark placeholder:text-ash;
   }
-  
-  .btn-outline {
-    @apply px-6 py-3 border border-accent text-accent rounded-md font-medium transition-all hover:bg-accent/10;
+
+  .input-raycast:focus {
+    @apply border-hairline-strong outline-none;
   }
-}
-
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
-
-@keyframes pulse {
-  0% { opacity: 0.6; }
-  50% { opacity: 1; }
-  100% { opacity: 0.6; }
-}
-
-@keyframes typing {
-  from { width: 0 }
-  to { width: 100% }
-}
-
-@keyframes blink {
-  50% { border-color: transparent }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-slow {
-  animation: pulse 3s ease-in-out infinite;
-}
-
-.typing-effect {
-  overflow: hidden;
-  white-space: nowrap;
-  border-right: 3px solid;
-  width: 0;
-  animation: 
-    typing 3.5s steps(40, end) forwards,
-    blink .75s step-end infinite;
 }

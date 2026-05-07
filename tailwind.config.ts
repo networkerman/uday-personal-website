@@ -1,126 +1,148 @@
-
 import type { Config } from "tailwindcss";
 
 export default {
-	darkMode: ["class"],
-	content: [
-		"./pages/**/*.{ts,tsx}",
-		"./components/**/*.{ts,tsx}",
-		"./app/**/*.{ts,tsx}",
-		"./src/**/*.{ts,tsx}",
-	],
-	prefix: "",
-	theme: {
-		container: {
-			center: true,
-			padding: '2rem',
-			screens: {
-				'2xl': '1400px'
-			}
-		},
-		extend: {
-			fontFamily: {
-				'sora': ['Sora', 'sans-serif'],
-				'montserrat': ['Montserrat', 'sans-serif'],
-			},
-			colors: {
-				// Theme variables for dynamic theming
-				bg: 'rgb(var(--bg) / <alpha-value>)',
-				surface: 'rgb(var(--surface) / <alpha-value>)',
-				text: 'rgb(var(--text) / <alpha-value>)',
-				subt: 'rgb(var(--subt) / <alpha-value>)',
-				accent: 'rgb(var(--accent) / <alpha-value>)',
-				ring: 'rgb(var(--ring) / <alpha-value>)',
-				glass: 'rgb(var(--glass) / <alpha-value>)',
-				'button-bg': 'rgb(var(--button-bg) / <alpha-value>)',
-				'button-text': 'rgb(var(--button-text) / <alpha-value>)',
-				// Existing colors
-				border: 'hsl(var(--border))',
-				input: 'hsl(var(--input))',
-				background: 'hsl(var(--background))',
-				foreground: 'hsl(var(--foreground))',
-				'electric-blue': 'hsl(var(--electric-blue))',
-				'electric-blue-light': 'hsl(var(--electric-blue-light))',
-				'electric-blue-dark': 'hsl(var(--electric-blue-dark))',
-				primary: {
-					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
-				},
-				secondary: {
-					DEFAULT: 'hsl(var(--secondary))',
-					foreground: 'hsl(var(--secondary-foreground))'
-				},
-				destructive: {
-					DEFAULT: 'hsl(var(--destructive))',
-					foreground: 'hsl(var(--destructive-foreground))'
-				},
-				muted: {
-					DEFAULT: 'hsl(var(--muted))',
-					foreground: 'hsl(var(--muted-foreground))'
-				},
-				accent: {
-					DEFAULT: 'hsl(var(--accent))',
-					foreground: 'hsl(var(--accent-foreground))'
-				},
-				popover: {
-					DEFAULT: 'hsl(var(--popover))',
-					foreground: 'hsl(var(--popover-foreground))'
-				},
-				card: {
-					DEFAULT: 'hsl(var(--card))',
-					foreground: 'hsl(var(--card-foreground))'
-				},
-				sidebar: {
-					DEFAULT: 'hsl(var(--sidebar-background))',
-					foreground: 'hsl(var(--sidebar-foreground))',
-					primary: 'hsl(var(--sidebar-primary))',
-					'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-					accent: 'hsl(var(--sidebar-accent))',
-					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-					border: 'hsl(var(--sidebar-border))',
-					ring: 'hsl(var(--sidebar-ring))'
-				}
-			},
-			borderRadius: {
-				lg: 'var(--radius)',
-				md: 'calc(var(--radius) - 2px)',
-				sm: 'calc(var(--radius) - 4px)',
-				xl2: '1.25rem',
-			},
-			boxShadow: {
-				soft: '0 10px 30px rgba(0,0,0,0.25)',
-			},
-			backdropBlur: {
-				xs: '2px',
-			},
-			transitionTimingFunction: {
-				smooth: 'cubic-bezier(.22,.61,.36,1)',
-			},
-			keyframes: {
-				'accordion-down': {
-					from: { height: '0' },
-					to: { height: 'var(--radix-accordion-content-height)' }
-				},
-				'accordion-up': {
-					from: { height: 'var(--radix-accordion-content-height)' },
-					to: { height: '0' }
-				},
-				'fade-in': {
-					'0%': { opacity: '0', transform: 'translateY(10px)' },
-					'100%': { opacity: '1', transform: 'translateY(0)' }
-				},
-				'slide-in': {
-					'0%': { transform: 'translateX(-100%)' },
-					'100%': { transform: 'translateX(0)' }
-				}
-			},
-			animation: {
-				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out',
-				'fade-in': 'fade-in 0.5s ease-out forwards',
-				'slide-in': 'slide-in 0.5s ease-out forwards'
-			}
-		}
-	},
-	plugins: [require("tailwindcss-animate")],
+  darkMode: ["class"],
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
+  prefix: "",
+  theme: {
+    container: {
+      center: true,
+      padding: '2rem',
+      screens: {
+        '2xl': '1240px'
+      }
+    },
+    extend: {
+      fontFamily: {
+        'sans': ['Inter', 'Inter Fallback', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        // Raycast Surface Ladder
+        canvas: '#07080a',
+        'surface': '#0d0d0d',
+        'surface-elevated': '#101111',
+        'surface-card': '#121212',
+        'button-fg': '#18191a',
+
+        // Hairline borders
+        hairline: '#242728',
+        'hairline-soft': 'rgba(255,255,255,0.08)',
+        'hairline-strong': 'rgba(255,255,255,0.16)',
+
+        // Primary — white CTA pill
+        primary: {
+          DEFAULT: '#ffffff',
+          pressed: '#e8e8e8',
+          foreground: '#000000',
+        },
+
+        // Text on dark canvas
+        ink: '#f4f4f6',
+        body: '#cdcdcd',
+        charcoal: '#d3d3d4',
+        mute: '#9c9c9d',
+        ash: '#6a6b6c',
+        stone: '#434345',
+        'on-dark': '#ffffff',
+        'on-dark-mute': 'rgba(255,255,255,0.72)',
+
+        // Accent — reserved for illustrations
+        'accent-blue': '#57c1ff',
+        'accent-blue-soft': 'rgba(87,193,255,0.15)',
+        'accent-red': '#ff6161',
+        'accent-red-soft': 'rgba(255,97,97,0.15)',
+        'accent-green': '#59d499',
+        'accent-green-soft': 'rgba(89,212,153,0.15)',
+        'accent-yellow': '#ffc533',
+        'accent-yellow-soft': 'rgba(255,197,51,0.15)',
+        'hero-stripe-start': '#ff5757',
+        'hero-stripe-end': '#a1131a',
+        'key-bg-start': '#121212',
+        'key-bg-end': '#0d0d0d',
+
+        // shadcn/ui compat
+        border: '#242728',
+        input: '#101111',
+        ring: '#ffffff',
+        background: '#07080a',
+        foreground: '#f4f4f6',
+        destructive: {
+          DEFAULT: '#ff6161',
+          foreground: '#ffffff',
+        },
+        muted: {
+          DEFAULT: '#0d0d0d',
+          foreground: '#9c9c9d',
+        },
+        accent: {
+          DEFAULT: '#0d0d0d',
+          foreground: '#ffffff',
+        },
+        popover: {
+          DEFAULT: '#0d0d0d',
+          foreground: '#f4f4f6',
+        },
+        card: {
+          DEFAULT: '#0d0d0d',
+          foreground: '#f4f4f6',
+        },
+        secondary: {
+          DEFAULT: '#101111',
+          foreground: '#ffffff',
+        },
+      },
+      borderRadius: {
+        none: '0px',
+        xs: '4px',
+        sm: '6px',
+        md: '8px',
+        lg: '10px',
+        xl: '16px',
+        '2xl': '16px',
+        '3xl': '16px',
+        full: '9999px',
+      },
+      spacing: {
+        xxs: '2px',
+        xs: '4px',
+        sm: '8px',
+        md: '12px',
+        lg: '16px',
+        xl: '24px',
+        xxl: '32px',
+        section: '96px',
+      },
+      boxShadow: {
+        none: 'none',
+      },
+      backdropBlur: {
+        xs: '2px',
+      },
+      keyframes: {
+        'accordion-down': {
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' }
+        },
+        'accordion-up': {
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' }
+        },
+        'fade-in': {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' }
+        },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
+        'fade-in': 'fade-in 0.5s ease-out forwards',
+      }
+    }
+  },
+  plugins: [require("tailwindcss-animate")],
 } satisfies Config;

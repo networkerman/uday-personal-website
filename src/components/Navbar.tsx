@@ -1,7 +1,5 @@
-
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Button } from './ui/button';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -9,13 +7,8 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 50);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -31,63 +24,68 @@ const Navbar = () => {
   return (
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-gradient-to-r from-accent/10 to-accent/5 backdrop-blur-lg shadow-lg shadow-accent/10' : 'bg-transparent'
+        isScrolled
+          ? 'bg-canvas/95 backdrop-blur-md border-b border-hairline'
+          : 'bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex-shrink-0">
-            <a href="#home" className="text-2xl font-bold text-gradient">Udayan</a>
-          </div>
-          
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <ul className="flex space-x-8">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-sm font-medium text-text hover:text-accent transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          
-          {/* Mobile Navigation Toggle */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </Button>
-          </div>
-        </div>
-      </div>
-      
-      {/* Mobile Navigation Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-gradient-to-b from-accent/10 to-accent/5 backdrop-blur-lg">
-          <div className="pt-2 pb-4 px-4 space-y-1">
+      <div className="max-w-[1240px] mx-auto px-6">
+        <div className="flex items-center justify-between h-14">
+          <a href="#home" className="text-lg font-semibold text-ink tracking-tight">
+            Udayan
+          </a>
+
+          <nav className="hidden md:flex items-center space-x-1">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="block py-2 text-base font-medium text-text hover:text-accent transition-colors"
+                className="text-sm font-medium text-body hover:text-on-dark transition-colors px-3 py-1.5 rounded-md"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden md:block">
+            <a
+              href="#contact"
+              className="btn-primary-raycast"
+            >
+              Get in Touch
+            </a>
+          </div>
+
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden p-1.5 rounded-md text-body hover:text-on-dark"
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {isMenuOpen && (
+        <div className="md:hidden bg-canvas/95 backdrop-blur-md border-b border-hairline">
+          <div className="px-6 py-4 space-y-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="block py-2 text-sm font-medium text-body hover:text-on-dark transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {link.name}
               </a>
             ))}
+            <a
+              href="#contact"
+              onClick={() => setIsMenuOpen(false)}
+              className="btn-primary-raycast mt-2 w-full text-center"
+            >
+              Get in Touch
+            </a>
           </div>
         </div>
       )}

@@ -33,7 +33,7 @@ const getTypeColor = (type: string) => {
     fellowship: 'bg-orange-500 text-white',
     entrepreneurial: 'bg-purple-500 text-white'
   };
-  return colors[type] || 'bg-button-bg text-button-text';
+  return colors[type] || 'text-body';
 };
 
 // Get icon based on experience type
@@ -354,14 +354,14 @@ const Experience = () => {
   }, []);
 
   return (
-    <section id="experience" className="py-20 bg-bg relative">
+    <section id="experience" className="py-20 bg-canvas relative">
       {/* Cosmic Orange gradient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"
            style={{
              background: 'linear-gradient(225deg, rgba(255,140,0,0.04) 0%, rgba(255,140,0,0.01) 50%, rgba(255,140,0,0.03) 100%)'
            }} />
       <div className="container mx-auto px-4 relative z-10">
-        <h2 className="text-3xl md:text-4xl font-bold mb-2 text-center text-text">Experience</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-2 text-center text-ink">Experience</h2>
         <div className="w-20 h-1 bg-accent mx-auto mb-6"></div>
         
         {/* Filter Controls */}
@@ -380,7 +380,7 @@ const Experience = () => {
                 "cursor-pointer transition-all duration-300 py-1.5 px-3",
                 activeTypeFilters.includes(item.type) 
                   ? getTypeColor(item.type) 
-                  : "hover:border-button-bg text-black"
+                  : "hover:border-hairline text-body"
               )}
               onClick={() => toggleTypeFilter(item.type)}
             >
@@ -393,8 +393,8 @@ const Experience = () => {
           <Badge
             variant="outline"
             className={cn(
-              "cursor-pointer py-1.5 px-3 transition-all text-black",
-              showSkillFilters ? "bg-blue-50 hover:bg-blue-100" : "hover:bg-button-bg/10"
+              "cursor-pointer py-1.5 px-3 transition-all text-body",
+              showSkillFilters ? "bg-blue-50 hover:bg-blue-100" : "hover:bg-surface-elevated/10"
             )}
             onClick={() => setShowSkillFilters(prev => !prev)}
           >
@@ -407,7 +407,7 @@ const Experience = () => {
           {(activeTypeFilters.length > 0 || activeSkillFilters.length > 0) && (
             <Badge 
               variant="outline"
-              className="cursor-pointer hover:bg-button-bg/10 py-1.5 px-3"
+              className="cursor-pointer hover:bg-surface-elevated/10 py-1.5 px-3"
               onClick={() => {
                 setActiveTypeFilters([]);
                 setActiveSkillFilters([]);
@@ -424,8 +424,8 @@ const Experience = () => {
         {/* Skill filter UI */}
         {showSkillFilters && (
           <div className="mb-10 mt-4 max-w-3xl mx-auto">
-            <div className="bg-button-bg/10 p-4 rounded-lg border border-button-bg/20">
-              <h3 className="text-sm font-medium mb-3 text-text">Filter by Skills</h3>
+            <div className="bg-surface-elevated/10 p-4 rounded-lg border border-hairline/20">
+              <h3 className="text-sm font-medium mb-3 text-ink">Filter by Skills</h3>
               <div className="flex flex-wrap gap-2">
                 {allSkills.map(skill => (
                   <Badge
@@ -435,7 +435,7 @@ const Experience = () => {
                       "cursor-pointer text-xs py-1 px-2",
                       activeSkillFilters.includes(skill) 
                         ? "bg-electric-blue hover:bg-electric-blue/90" 
-                        : "hover:bg-button-bg/10"
+                        : "hover:bg-surface-elevated/10"
                     )}
                     onClick={() => toggleSkillFilter(skill)}
                   >
@@ -457,7 +457,7 @@ const Experience = () => {
         >
           {/* Fixed Year Indicators */}
           <div className="sticky top-20 h-0 z-10 pointer-events-none">
-            <div className="absolute left-1/2 transform -translate-x-1/2 bg-button-bg/10 shadow-sm border border-button-bg/20 rounded-full px-4 py-1 text-sm font-medium text-text transition-all duration-300">
+            <div className="absolute left-1/2 transform -translate-x-1/2 bg-surface-elevated/10 shadow-sm border border-hairline/20 rounded-full px-4 py-1 text-sm font-medium text-ink transition-all duration-300">
               {/* If the visible year is the current year or any item has 'Present' as end date, show 'Present (YEAR)' */}
               {visibleYear === new Date().getFullYear() ? 
                 `Present (${new Date().getFullYear()})` : visibleYear}
@@ -465,7 +465,7 @@ const Experience = () => {
           </div>
           
           {/* Central line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-button-bg/30 transform -translate-x-1/2"></div>
+          <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-surface-elevated/30 transform -translate-x-1/2"></div>
           
           {/* Timeline items */}
           {filteredExperiences.map((exp, index) => (
@@ -510,7 +510,7 @@ const Experience = () => {
                 <HoverCardTrigger asChild>
                   <div 
                     className={cn(
-                      "relative bg-white p-5 rounded-lg shadow-sm border border-button-bg/20",
+                      "relative bg-surface-elevated p-5 rounded-lg shadow-sm border border-hairline/20",
                       "hover:shadow-md transition-shadow duration-300",
                       exp.side === "right" && "md:ml-10",
                       exp.side === "left" && "md:mr-10"
@@ -527,9 +527,9 @@ const Experience = () => {
                     </div>
                     
                     <h3 className="text-lg font-bold mb-1">{exp.title}</h3>
-                    <h4 className="text-md font-medium text-subt mb-1">{exp.organization}</h4>
+                    <h4 className="text-md font-medium text-body mb-1">{exp.organization}</h4>
                     
-                    <div className="flex items-center text-sm text-subt mb-3">
+                    <div className="flex items-center text-sm text-body mb-3">
                       <span>{exp.startDate} - {exp.endDate}</span>
                       {exp.location && (
                         <>
@@ -542,17 +542,17 @@ const Experience = () => {
                     {exp.metrics && (
                       <div className="flex flex-wrap gap-2 mb-3">
                         {exp.metrics.map((metric, idx) => (
-                          <div key={idx} className="flex items-center gap-1.5 bg-button-bg/10 rounded-full px-3 py-1 text-sm">
+                          <div key={idx} className="flex items-center gap-1.5 bg-surface-elevated/10 rounded-full px-3 py-1 text-sm">
                             {metric.icon}
                             <span className="font-medium">{metric.value}</span>
-                            <span className="text-subt text-xs">{metric.label}</span>
+                            <span className="text-body text-xs">{metric.label}</span>
                           </div>
                         ))}
                       </div>
                     )}
                     
                     {/* Show only first line of description on the main card */}
-                    <p className="text-subt line-clamp-2">
+                    <p className="text-body line-clamp-2">
                       {exp.description[0]}
                     </p>
                   </div>
@@ -562,9 +562,9 @@ const Experience = () => {
                   <ScrollArea className="h-80">
                     <div className="p-2">
                       <h3 className="text-lg font-bold mb-1">{exp.title}</h3>
-                      <h4 className="text-md font-medium text-subt mb-1">{exp.organization}</h4>
+                      <h4 className="text-md font-medium text-body mb-1">{exp.organization}</h4>
                       
-                      <div className="text-sm text-subt mb-3">
+                      <div className="text-sm text-body mb-3">
                         <div>{exp.startDate} - {exp.endDate}</div>
                         {exp.location && <div>{exp.location}</div>}
                       </div>
@@ -575,7 +575,7 @@ const Experience = () => {
                         <h5 className="text-sm font-semibold mb-2">Overview</h5>
                         <ul className="list-disc pl-4 space-y-1.5">
                           {exp.description.map((desc, idx) => (
-                            <li key={idx} className="text-subt text-sm">{desc}</li>
+                            <li key={idx} className="text-body text-sm">{desc}</li>
                           ))}
                         </ul>
                       </div>
@@ -585,7 +585,7 @@ const Experience = () => {
                           <h5 className="text-sm font-semibold mb-2">Skills & Technologies</h5>
                           <div className="flex flex-wrap gap-1.5">
                             {exp.skills.map((skill, idx) => (
-                              <Badge key={idx} variant="secondary" className="bg-button-bg/20">
+                              <Badge key={idx} variant="secondary" className="bg-surface-elevated/20">
                                 {skill}
                               </Badge>
                             ))}
@@ -598,11 +598,11 @@ const Experience = () => {
                           <h5 className="text-sm font-semibold mb-2">Key Metrics</h5>
                           <div className="grid grid-cols-2 gap-2">
                             {exp.metrics.map((metric, idx) => (
-                              <div key={idx} className="flex items-center gap-2 bg-button-bg/10 px-3 py-2 rounded">
+                              <div key={idx} className="flex items-center gap-2 bg-surface-elevated/10 px-3 py-2 rounded">
                                 {metric.icon}
                                 <div>
                                   <div className="font-bold text-sm">{metric.value}</div>
-                                  <div className="text-xs text-subt">{metric.label}</div>
+                                  <div className="text-xs text-body">{metric.label}</div>
                                 </div>
                               </div>
                             ))}
@@ -626,12 +626,12 @@ const Experience = () => {
               {articles.map((article, index) => (
                 <article 
                   key={index} 
-                  className="bg-button-bg/5 p-6 rounded-xl shadow-sm border border-button-bg/20 hover:shadow-md transition-shadow duration-300"
+                  className="bg-surface-elevated/5 p-6 rounded-xl shadow-sm border border-hairline/20 hover:shadow-md transition-shadow duration-300"
                 >
-                  <h4 className="text-lg font-semibold mb-2 text-text">{article.title}</h4>
-                  <p className="text-sm text-subt mb-3">Published: {article.date}</p>
-                  <p className="text-sm text-subt mb-4">{article.summary}</p>
-                  <Button asChild variant="link" size="sm" className="text-accent hover:text-accent/80 p-0 h-auto">
+                  <h4 className="text-lg font-semibold mb-2 text-ink">{article.title}</h4>
+                  <p className="text-sm text-body mb-3">Published: {article.date}</p>
+                  <p className="text-sm text-body mb-4">{article.summary}</p>
+                  <Button asChild variant="link" size="sm" className="text-accent-yellow hover:text-accent-yellow/80 p-0 h-auto">
                     <a
                       href={article.link}
                       target="_blank"

@@ -76,25 +76,25 @@ const Contact = () => {
   
   const contactInfo = [
     {
-      icon: <Mail className="h-5 w-5 text-accent" />,
+      icon: <Mail className="h-5 w-5 text-accent-yellow" />,
       label: 'Email',
       value: 'networker.udayan@gmail.com',
       link: 'mailto:networker.udayan@gmail.com'
     },
     {
-      icon: <Phone className="h-5 w-5 text-accent" />,
+      icon: <Phone className="h-5 w-5 text-accent-yellow" />,
       label: 'Phone',
       value: '+91 9823329163',
       link: 'tel:+919823329163'
     },
     {
-      icon: <Linkedin className="h-5 w-5 text-accent" />,
+      icon: <Linkedin className="h-5 w-5 text-accent-yellow" />,
       label: 'LinkedIn',
       value: 'linkedin.com/in/udayan-PM',
       link: 'https://www.linkedin.com/in/udayan-PM/'
     },
     {
-      icon: <MapPin className="h-5 w-5 text-accent" />,
+      icon: <MapPin className="h-5 w-5 text-accent-yellow" />,
       label: 'Location',
       value: 'Mumbai, India',
       link: null
@@ -102,20 +102,20 @@ const Contact = () => {
   ];
   
   return (
-    <section id="contact" className="py-20 bg-bg relative">
+    <section id="contact" className="py-20 bg-canvas relative">
       {/* Cosmic Orange gradient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"
            style={{
              background: 'linear-gradient(180deg, rgba(255,140,0,0.03) 0%, rgba(255,140,0,0.01) 50%, rgba(255,140,0,0.04) 100%)'
            }} />
       <div className="container mx-auto px-4 relative z-10">
-        <h2 className="text-3xl md:text-4xl font-bold mb-2 text-center text-text">Get In Touch</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-2 text-center text-ink">Get In Touch</h2>
         <div className="w-20 h-1 bg-accent mx-auto mb-12"></div>
         
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
           <div>
-            <h3 className="text-2xl font-bold mb-6 text-text">Contact Information</h3>
-            <p className="text-subt mb-8">
+            <h3 className="text-2xl font-bold mb-6 text-ink">Contact Information</h3>
+            <p className="text-body mb-8">
               Feel free to reach out for collaboration opportunities, 
               speaking engagements, or just to say hello.
             </p>
@@ -123,22 +123,22 @@ const Contact = () => {
             <div className="space-y-6">
               {contactInfo.map((item, index) => (
                 <div key={index} className="flex items-start">
-                  <div className="p-2 bg-accent/10 rounded-full mr-4 text-accent">
+                  <div className="p-2 bg-accent-yellow/10 rounded-full mr-4 text-accent-yellow">
                     {item.icon}
                   </div>
                   <div>
-                    <h4 className="text-sm font-medium text-subt">{item.label}</h4>
+                    <h4 className="text-sm font-medium text-body">{item.label}</h4>
                     {item.link ? (
                       <a 
                         href={item.link} 
-                        className="text-text hover:text-accent transition-colors"
+                        className="text-ink hover:text-accent-yellow transition-colors"
                         target={item.link.startsWith('http') ? '_blank' : undefined}
                         rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
                       >
                         {item.value}
                       </a>
                     ) : (
-                      <p className="text-text">{item.value}</p>
+                      <p className="text-ink">{item.value}</p>
                     )}
                   </div>
                 </div>
@@ -146,8 +146,8 @@ const Contact = () => {
             </div>
           </div>
           
-          <div className="bg-gradient-to-br from-surface to-accent/5 p-8 rounded-xl border border-accent/20 shadow-lg">
-            <h3 className="text-2xl font-bold mb-6 text-text">Send a Message</h3>
+          <div className="bg-surface p-8 rounded-lg border border-hairline">
+            <h3 className="text-2xl font-medium mb-6 text-ink">Send a Message</h3>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -195,7 +195,7 @@ const Contact = () => {
                   value={formData.message}
                   onChange={handleChange}
                   rows={4} 
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" 
+                  className="w-full rounded-md border border-hairline bg-surface-elevated px-3 py-2 text-sm text-on-dark placeholder:text-ash focus:border-hairline-strong focus:outline-none resize-none"
                   placeholder="Your message" 
                   required
                 ></textarea>
@@ -203,7 +203,7 @@ const Contact = () => {
               
               <Button 
                 type="submit" 
-                className="w-full bg-button-bg text-white hover:bg-button-bg/90 px-5 py-3 text-sm font-medium" 
+                className="w-full bg-button-bg text-white hover:bg-surface-elevated/90 px-5 py-3 text-sm font-medium" 
                 disabled={isSubmitting}
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}

@@ -1,37 +1,30 @@
-
-import { 
-  BarChart, Users, MessageSquare, BrainCircuit, 
-  TrendingUp, Rocket, Plane, UtensilsCrossed 
+import {
+  MessageSquare, Users, BrainCircuit, Rocket, BarChart, TrendingUp, Plane, UtensilsCrossed
 } from 'lucide-react';
 
 const About = () => {
   const skills = [
-    { name: 'Martech', icon: <MessageSquare className="h-6 w-6" /> },
-    { name: 'CPaaS', icon: <Users className="h-6 w-6" /> },
-    { name: 'API', icon: <BrainCircuit className="h-6 w-6" /> },
-    { name: 'UX', icon: <Rocket className="h-6 w-6" /> },
-    { name: 'Automation', icon: <BarChart className="h-6 w-6" /> },
-    { name: 'Growth', icon: <TrendingUp className="h-6 w-6" /> }
+    { name: 'Martech', icon: <MessageSquare className="h-5 w-5" /> },
+    { name: 'CPaaS', icon: <Users className="h-5 w-5" /> },
+    { name: 'API', icon: <BrainCircuit className="h-5 w-5" /> },
+    { name: 'UX', icon: <Rocket className="h-5 w-5" /> },
+    { name: 'Automation', icon: <BarChart className="h-5 w-5" /> },
+    { name: 'Growth', icon: <TrendingUp className="h-5 w-5" /> }
   ];
-  
+
   const passions = [
-    { name: 'Licensed pilot', icon: <Plane className="h-6 w-6" /> },
-    { name: 'Experimental chef', icon: <UtensilsCrossed className="h-6 w-6" /> }
+    { name: 'Licensed pilot', icon: <Plane className="h-5 w-5" /> },
+    { name: 'Experimental chef', icon: <UtensilsCrossed className="h-5 w-5" /> }
   ];
-  
+
   return (
-    <section id="about" className="py-20 bg-bg relative">
-      {/* Cosmic Orange gradient background */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"
-           style={{
-             background: 'linear-gradient(135deg, rgba(255,140,0,0.03) 0%, rgba(255,140,0,0.01) 50%, rgba(255,140,0,0.05) 100%)'
-           }} />
-      <div className="container mx-auto px-4 relative z-10">
+    <section id="about" className="py-section bg-canvas">
+      <div className="max-w-[1240px] mx-auto px-6">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-2 text-center text-text">About Me</h2>
-          <div className="w-20 h-1 bg-accent mx-auto mb-10"></div>
-          
-          <div className="space-y-6 text-lg text-subt">
+          <h2 className="text-3xl md:text-4xl font-medium mb-2 text-center text-ink">About Me</h2>
+          <div className="w-12 h-px bg-hairline-strong mx-auto mb-10"></div>
+
+          <div className="space-y-5 text-body leading-relaxed">
             <p>
               I am a dynamic and results-driven Product Manager with nearly a decade of experience building and scaling B2B SaaS platforms across Martech and CPaaS ecosystems. Currently serving as Director of Products at OneXtel, I am tasked with driving the next vision of products and changing trajectories — leveraging my deep experience in CPaaS to shape the future of business communications.
             </p>
@@ -45,36 +38,36 @@ const About = () => {
               Passionate about innovating at the intersection of growth and technology, I thrive in cross-functional collaboration, data-driven decision making, and building products that deliver measurable ROI.
             </p>
           </div>
-          
+
           <div className="mt-16">
-            <h3 className="text-2xl font-bold mb-6 text-text">Skills & Expertise</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+            <h3 className="text-xl font-medium mb-6 text-ink">Skills & Expertise</h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {skills.map((skill, index) => (
-                <div 
-                  key={index} 
-                  className="flex flex-col items-center p-4 rounded-lg border border-button-bg/20 bg-gradient-to-br from-button-bg/10 to-button-bg/5 hover:border-button-bg hover:shadow-lg hover:shadow-button-bg/10 transition-all hover-scale"
+                <div
+                  key={index}
+                  className="flex flex-col items-center p-4 rounded-lg bg-surface border border-hairline hover:border-hairline-strong transition-all"
                 >
-                  <div className="p-3 bg-gradient-to-br from-button-bg/20 to-button-bg/10 rounded-full mb-3" style={{ color: 'rgb(230,128,85)' }}>
+                  <div className="p-2.5 bg-surface-elevated rounded-md mb-3 text-accent-yellow">
                     {skill.icon}
                   </div>
-                  <span className="font-medium text-text">{skill.name}</span>
+                  <span className="text-sm font-medium text-body">{skill.name}</span>
                 </div>
               ))}
             </div>
           </div>
-          
-          <div className="mt-16">
-            <h3 className="text-2xl font-bold mb-6 text-text">Side Passions</h3>
-            <div className="grid grid-cols-2 gap-6">
+
+          <div className="mt-12">
+            <h3 className="text-xl font-medium mb-6 text-ink">Side Passions</h3>
+            <div className="grid grid-cols-2 gap-4">
               {passions.map((passion, index) => (
-                <div 
-                  key={index} 
-                  className="flex flex-col items-center p-4 rounded-lg border border-button-bg/20 bg-gradient-to-br from-button-bg/10 to-button-bg/5 hover:border-button-bg hover:shadow-lg hover:shadow-button-bg/10 transition-all hover-scale"
+                <div
+                  key={index}
+                  className="flex flex-col items-center p-4 rounded-lg bg-surface border border-hairline hover:border-hairline-strong transition-all"
                 >
-                  <div className="p-3 bg-gradient-to-br from-button-bg/20 to-button-bg/10 rounded-full mb-3" style={{ color: 'rgb(230,128,85)' }}>
+                  <div className="p-2.5 bg-surface-elevated rounded-md mb-3 text-accent-yellow">
                     {passion.icon}
                   </div>
-                  <span className="font-medium text-text">{passion.name}</span>
+                  <span className="text-sm font-medium text-body">{passion.name}</span>
                 </div>
               ))}
             </div>
