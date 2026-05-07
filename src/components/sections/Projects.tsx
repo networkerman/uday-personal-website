@@ -1,178 +1,304 @@
-
-import { useRef } from 'react';
-import { ChevronRight, ExternalLink } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { ExternalLink, ChevronRight, X, TrendingUp, ShoppingCart, Users, Target, Zap, Shield, BadgeIndianRupee, Eye, BarChart, RefreshCw, MessageSquare, Trophy } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../ui/card';
+import { Badge } from '../ui/badge';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { projects, caseStudies, type Project, type CaseStudy } from '@/lib/projects';
+import { cn } from '@/lib/utils';
 
-interface Project {
-  id: string;
-  title: string;
-  tagline: string;
-  problem: string;
-  solution: string;
-  impact: string;
-  stack: string[];
-  image: string;
-}
+const tagColors: Record<string, string> = {
+  'Netcore CE': 'bg-amber-100 text-amber-800 border-amber-300',
+  'Netcore Unbxd': 'bg-orange-100 text-orange-800 border-orange-300',
+  'CPaaS': 'bg-blue-100 text-blue-800 border-blue-300',
+};
+
+const iconMap: Record<string, React.ElementType> = {
+  TrendingUp, ShoppingCart, Users, Target, Zap, Shield, BadgeIndianRupee, Eye, BarChart, RefreshCw, MessageSquare, Trophy,
+};
 
 const Projects = () => {
+  const [activeTag, setActiveTag] = useState<string | null>(null);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
   const projectsRef = useRef<HTMLDivElement>(null);
-  
-  const projects: Project[] = [
-    {
-      id: 'magic-cart',
-      title: 'Magic Cart',
-      tagline: '1-Click Checkout via WhatsApp',
-      problem: 'Traditional e-commerce checkout processes were causing cart abandonment and reducing conversion rates.',
-      solution: 'Built a seamless WhatsApp-based checkout solution that allows customers to complete purchases with minimal friction.',
-      impact: 'Increased checkout conversion by 32% and reduced cart abandonment by 45%.',
-      stack: ['WhatsApp API', 'ChatGPT', 'Payment Gateway', 'Node.js'],
-      image: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d',
-    },
-    {
-      id: 'chatbot-platform',
-      title: 'Chatbot Platform',
-      tagline: 'AI-powered commerce solution',
-      problem: 'Companies struggled with managing customer queries at scale and providing personalized shopping experiences.',
-      solution: 'Developed an AI-powered chatbot platform that integrates with e-commerce systems to provide personalized shopping assistance.',
-      impact: 'Reduced customer support tickets by 60% and increased sales through chat by 25%.',
-      stack: ['AI/ML', 'Natural Language Processing', 'E-commerce APIs', 'React'],
-      image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1',
-    },
-    {
-      id: 'cart-abandonment',
-      title: 'Cart Abandonment Journey',
-      tagline: 'Smart recovery system',
-      problem: 'High cart abandonment rates were leaving significant revenue on the table.',
-      solution: 'Created an intelligent multi-channel recovery system that dynamically selects the optimal channel and message to reconnect with customers.',
-      impact: 'Recovered 28% of abandoned carts, generating ₹2.5 CR in additional revenue.',
-      stack: ['Marketing Automation', 'Behavioral Analytics', 'WhatsApp', 'Email'],
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475',
-    },
-    {
-      id: 'cpaas-payload',
-      title: 'CPaaS Payload Personalization',
-      tagline: 'Dynamic content delivery',
-      problem: 'Generic messaging was resulting in poor engagement and conversion rates.',
-      solution: 'Built a system that dynamically personalizes payload content based on user behavior, preferences, and real-time context.',
-      impact: 'Improved engagement by 40% and increased click-through rates by 35%.',
-      stack: ['Real-time Data Processing', 'Machine Learning', 'Template Engine', 'Microservices'],
-      image: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b',
-    },
-  ];
-  
+
+  const allTags = Array.from(new Set(projects.flatMap((p) => p.tags))).sort();
+
+  const filteredProjects = activeTag
+    ? projects.filter((p) => p.tags.includes(activeTag))
+    : projects;
+
   return (
     <section id="projects" className="py-20 bg-bg relative">
-      {/* Cosmic Orange gradient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"
-           style={{
-             background: 'linear-gradient(45deg, rgba(255,140,0,0.02) 0%, rgba(255,140,0,0.06) 50%, rgba(255,140,0,0.02) 100%)'
-           }} />
+        style={{ background: 'linear-gradient(45deg, rgba(255,140,0,0.02) 0%, rgba(255,140,0,0.06) 50%, rgba(255,140,0,0.02) 100%)' }}
+      />
       <div className="container mx-auto px-4 relative z-10">
-        <h2 className="text-3xl md:text-4xl font-bold mb-2 text-center text-text">Projects</h2>
-        <div className="w-20 h-1 bg-accent mx-auto mb-12"></div>
-        
-        {/* Loom Video Section */}
-        <div className="max-w-4xl mx-auto mb-12">
-          <div className="bg-gradient-to-br from-surface to-accent/5 rounded-lg shadow-lg border border-accent/20 p-6">
-            <h3 className="text-xl font-semibold mb-4 text-center text-text">Project Demo</h3>
-            
-            {/* Loom Video Embed */}
-            <div className="relative mb-6">
-              <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}>
-                <iframe 
-                  src="https://www.loom.com/embed/dad8f57b4c6a490d838c390356b8574e?sid=a5d0d4d5-5410-4479-a650-014bd826333e" 
-                  frameBorder="0" 
-                  webkitAllowFullScreen 
-                  mozAllowFullScreen 
-                  allowFullScreen 
-                  style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-                  title="Project Demo Video"
-                />
-              </div>
-            </div>
-            
-            {/* Watch on Loom Link */}
-            <div className="text-center">
-              <Button asChild variant="outline" className="px-5 py-3 text-sm font-medium">
-                <a
-                  href="https://www.loom.com/share/dad8f57b4c6a490d838c390356b8574e"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Watch project demo on Loom"
-                >
-                  <span className="flex items-center gap-2">
-                    Watch on Loom
-                    <ExternalLink className="h-4 w-4" />
-                  </span>
-                </a>
-              </Button>
-            </div>
-            
-            {/* Project Impact Summary */}
-            <div className="mt-6 p-4 bg-gradient-to-r from-accent/5 to-accent/10 rounded-lg border border-accent/10">
-              <h4 className="text-lg font-semibold mb-2 text-text">Project Impact</h4>
-              <p className="text-subt">
-                This project demonstrates innovative solutions that drive significant business value through strategic product development and user-centered design. The implementation showcases measurable improvements in key performance indicators and user experience metrics.
-              </p>
-            </div>
-          </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <h2 className="text-3xl md:text-4xl font-bold mb-2 text-center text-text">Hero Products</h2>
+          <div className="w-20 h-1 bg-accent mx-auto mb-4"></div>
+          <p className="text-center text-subt max-w-2xl mx-auto mb-10">
+            Products I've built and shipped at Netcore Cloud — driving measurable revenue impact, adoption at scale, and industry recognition.
+          </p>
+        </motion.div>
+
+        {/* Tag Filters */}
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <Badge
+            variant={activeTag === null ? 'default' : 'outline'}
+            className={cn('cursor-pointer px-3 py-1.5', activeTag === null && 'bg-accent text-white')}
+            onClick={() => setActiveTag(null)}
+          >
+            All
+          </Badge>
+          {allTags.map((tag) => (
+            <Badge
+              key={tag}
+              variant={activeTag === tag ? 'default' : 'outline'}
+              className={cn(
+                'cursor-pointer px-3 py-1.5 transition-all',
+                activeTag === tag ? tagColors[tag] : 'hover:border-button-bg'
+              )}
+              onClick={() => setActiveTag(activeTag === tag ? null : tag)}
+            >
+              {tag}
+            </Badge>
+          ))}
         </div>
-        
-        {/* Featured Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8" ref={projectsRef}>
-          {projects.map((project) => (
-            <Card key={project.id} className="hover-scale overflow-hidden border border-accent/20 hover:border-accent transition-all bg-gradient-to-br from-surface to-accent/5 hover:shadow-lg hover:shadow-accent/10">
-              <div 
-                className="h-48 bg-cover bg-center" 
-                style={{ backgroundImage: `url(${project.image})` }}
-              />
-              <CardHeader>
-                <CardTitle className="text-text">{project.title}</CardTitle>
-                <CardDescription className="text-subt">{project.tagline}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-sm font-bold text-accent mb-1">The Problem</h4>
-                    <p className="text-subt">{project.problem}</p>
+
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" ref={projectsRef}>
+          <AnimatePresence mode="wait">
+            {filteredProjects.map((project, idx) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3, delay: idx * 0.05 }}
+              >
+                <Card className="overflow-hidden h-full flex flex-col border border-accent/20 hover:border-accent/60 hover:shadow-lg hover:shadow-accent/5 transition-all bg-gradient-to-br from-surface to-accent/5 group">
+                  <div
+                    className="h-40 bg-cover bg-center relative"
+                    style={{ backgroundImage: `url(${project.image})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent" />
+                    <div className="absolute top-3 left-3 flex gap-1.5 flex-wrap">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className={cn('text-[10px] font-semibold px-2 py-0.5 rounded-full border', tagColors[tag])}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="absolute bottom-3 left-3">
+                      <span className="text-[10px] font-medium text-subt bg-surface/80 px-2 py-0.5 rounded-full">
+                        {project.heroLabel}
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-accent mb-1">What I Built</h4>
-                    <p className="text-subt">{project.solution}</p>
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-accent mb-1">Business Impact</h4>
-                    <p className="text-subt">{project.impact}</p>
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-accent mb-1">Tech Stack</h4>
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      {project.stack.map((tech, index) => (
-                        <span key={index} className="px-2 py-1 text-xs bg-accent/10 text-accent rounded-full">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-text text-lg">{project.title}</CardTitle>
+                    <p className="text-sm text-accent font-medium">{project.tagline}</p>
+                  </CardHeader>
+                  <CardContent className="flex-grow space-y-3">
+                    <p className="text-subt text-sm line-clamp-3">{project.solution}</p>
+
+                    {/* Metrics */}
+                    {project.metrics.length > 0 && (
+                      <div className="flex flex-wrap gap-2">
+                        {project.metrics.map((metric, i) => {
+                          const Icon = iconMap[metric.icon] || TrendingUp;
+                          return (
+                            <div key={i} className="flex items-center gap-1.5 bg-accent/5 rounded-full px-2.5 py-1 text-xs">
+                              <Icon className="h-3 w-3 text-accent" />
+                              <span className="font-semibold text-text">{metric.value}</span>
+                              <span className="text-subt text-[10px]">{metric.label}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Tech Stack */}
+                    <div className="flex flex-wrap gap-1">
+                      {project.stack.slice(0, 4).map((tech, i) => (
+                        <span key={i} className="px-2 py-0.5 text-[10px] bg-button-bg/10 text-subt rounded-full">
                           {tech}
                         </span>
                       ))}
                     </div>
-                  </div>
-                </div>
-              </CardContent>
-              <CardFooter>
-                <Button variant="ghost" className="text-accent hover:text-accent/80 hover:bg-accent/10">
-                  Read Full Case Study <ChevronRight className="h-4 w-4 ml-1" />
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
+
+                    {/* Links */}
+                    <div className="pt-2 border-t border-border/50 space-y-1">
+                      {project.links.slice(0, 3).map((link, i) => (
+                        <a
+                          key={i}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between text-xs text-subt hover:text-accent transition-colors"
+                        >
+                          <span>{link.label}</span>
+                          <ExternalLink className="h-3 w-3 flex-shrink-0" />
+                        </a>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
+
+        {/* Case Studies Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-24"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold mb-2 text-center text-text">Case Studies</h2>
+          <div className="w-20 h-1 bg-accent mx-auto mb-4"></div>
+          <p className="text-center text-subt max-w-2xl mx-auto mb-10">
+            Deep dives into the products that delivered measurable business impact and industry recognition.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {caseStudies.map((cs, idx) => (
+              <motion.div
+                key={cs.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
+              >
+                <Card className="overflow-hidden border-2 border-accent/10 hover:border-accent/40 hover:shadow-lg transition-all h-full flex flex-col bg-gradient-to-br from-surface to-accent/5 group cursor-pointer"
+                  onClick={() => setSelectedCaseStudy(cs)}
+                >
+                  <CardHeader>
+                    <div className="flex items-center gap-2 mb-1">
+                      <Trophy className="h-5 w-5 text-amber-500" />
+                      <span className="text-xs font-semibold text-amber-600 uppercase tracking-wider">Case Study</span>
+                    </div>
+                    <CardTitle className="text-text text-lg">{cs.title}</CardTitle>
+                    <p className="text-sm text-accent">{cs.tagline}</p>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <div className="flex flex-wrap gap-3 mb-4">
+                      {cs.metrics.map((m, i) => (
+                        <div key={i} className="text-center">
+                          <div className="text-xl font-bold text-accent">{m.value}</div>
+                          <div className="text-[10px] text-subt">{m.label}</div>
+                        </div>
+                      ))}
+                    </div>
+                    <Button variant="ghost" className="text-accent hover:text-accent/80 hover:bg-accent/10 p-0 h-auto">
+                      Read Full Case Study <ChevronRight className="h-4 w-4 ml-1" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
+
+      {/* Case Study Dialog */}
+      <Dialog open={!!selectedCaseStudy} onOpenChange={() => setSelectedCaseStudy(null)}>
+        <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto bg-surface border-accent/20">
+          {selectedCaseStudy && (
+            <>
+              <DialogHeader>
+                <div className="flex items-center gap-2 mb-2">
+                  <Trophy className="h-5 w-5 text-amber-500" />
+                  <span className="text-xs font-semibold text-amber-600 uppercase tracking-wider">Case Study</span>
+                </div>
+                <DialogTitle className="text-2xl font-bold text-text">{selectedCaseStudy.title}</DialogTitle>
+                <p className="text-accent font-medium">{selectedCaseStudy.tagline}</p>
+              </DialogHeader>
+
+              <div className="space-y-6 mt-4">
+                {selectedCaseStudy.story.map((section, i) => {
+                  if (section.isClosingLine && section.heading) {
+                    return (
+                      <p key={i} className="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent via-orange-400 to-amber-500 text-center pt-6 border-t border-border/50">
+                        {section.heading}
+                      </p>
+                    );
+                  }
+
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                    >
+                      {section.heading && (
+                        <h4 className="text-lg font-bold text-text mb-2">{section.heading}</h4>
+                      )}
+                      {section.subheading && (
+                        <p className="text-subt text-sm mb-3">{section.subheading}</p>
+                      )}
+                      {section.content && (
+                        <p className="text-subt leading-relaxed">{section.content}</p>
+                      )}
+                      {section.bullets && section.bullets.length > 0 && (
+                        <ul className="space-y-1.5 mt-2">
+                          {section.bullets.map((b, j) => (
+                            <li key={j} className="flex items-start gap-2 text-subt text-sm">
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {section.metrics && (
+                        <div className="grid grid-cols-3 gap-4 p-5 bg-accent/5 rounded-xl border border-accent/10 mt-3">
+                          {section.metrics.map((m, j) => {
+                            const Icon = iconMap[m.icon] || TrendingUp;
+                            return (
+                              <div key={j} className="text-center">
+                                <Icon className="h-5 w-5 text-accent mx-auto mb-1" />
+                                <div className="text-lg font-bold text-text">{m.value}</div>
+                                <div className="text-[10px] text-subt">{m.label}</div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {selectedCaseStudy.links.length > 0 && (
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-border/50 mt-6">
+                  {selectedCaseStudy.links.map((link, i) => (
+                    <a
+                      key={i}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent/10 text-accent hover:bg-accent/20 text-xs font-medium transition-colors"
+                    >
+                      {link.label} <ExternalLink className="h-3 w-3" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };

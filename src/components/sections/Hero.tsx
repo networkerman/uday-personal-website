@@ -81,9 +81,9 @@ const Hero = () => {
           >
             <div className="text-sm uppercase tracking-widest text-subt">Highlights</div>
             <div className="mt-3 grid gap-6 sm:grid-cols-3">
-              <Metric label="WhatsApp MAUs" value="40%" />
-              <Metric label="RCS Pilots" value="12+" />
-              <Metric label="Campaign Lift" value="18%" />
+              <Metric label="ARR Impact" value="₹100 CR" />
+              <Metric label="Hero Products" value="11" />
+              <Metric label="MartechAI Award" value="2025" />
             </div>
           </motion.div>
         </div>

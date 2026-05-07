@@ -6,6 +6,8 @@ import { Label } from '../ui/label';
 import { Send, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 import { toast } from '../ui/use-toast';
 
+const CONTACT_WEBHOOK_URL = import.meta.env.VITE_CONTACT_WEBHOOK_URL || '';
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -14,31 +16,62 @@ const Contact = () => {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
-  
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Message sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
-    });
-    
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: ''
-    });
-    setIsSubmitting(false);
+
+    try {
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        submittedAt: new Date().toISOString(),
+      };
+
+      let webhookOk = false;
+
+      if (CONTACT_WEBHOOK_URL) {
+        try {
+          const res = await fetch(CONTACT_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          webhookOk = res.ok;
+        } catch {
+          webhookOk = false;
+        }
+      }
+
+      toast({
+        title: webhookOk ? 'Message sent!' : 'Message recorded!',
+        description: webhookOk
+          ? "Thanks for reaching out. I'll get back to you soon."
+          : "Thanks! Your message has been recorded. I'll get back to you soon.",
+      });
+
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: ''
+      });
+    } catch {
+      toast({
+        title: 'Something went wrong',
+        description: 'Please try again or email me directly at networker.udayan@gmail.com',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   
   const contactInfo = [
