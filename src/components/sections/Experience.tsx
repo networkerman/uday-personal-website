@@ -72,10 +72,28 @@ const Experience = () => {
   // Experience data (sorted with most recent first)
   const experiences: Experience[] = [
     {
+      title: "Director of Products",
+      organization: "OneXtel",
+      startDate: "May 2026",
+      endDate: "Present",
+      description: [
+        "Tasked with driving the next vision of Products and changing trajectories at OneXtel",
+        "Leveraging deep CPaaS experience to shape the future of business communications and product strategy"
+      ],
+      skills: ["Product Strategy", "CPaaS", "Vision & Leadership", "Business Communications"],
+      side: "left",
+      type: "work",
+      location: "Mumbai, Maharashtra, India",
+      metrics: [
+        { value: 'CPaaS', label: 'Domain', icon: <Target className="h-4 w-4" /> },
+        { value: 'Vision', label: 'Product Strategy', icon: <Users className="h-4 w-4" /> }
+      ]
+    },
+    {
       title: "Senior Growth Product Manager",
       organization: "Netcore Cloud",
       startDate: "May 2024",
-      endDate: "Present",
+      endDate: "May 2026",
       description: [
         "Driving 10X growth through Product-Led Growth strategies",
         "Building scalable growth engines and aligning cross-functional teams to a unified, user-driven vision"

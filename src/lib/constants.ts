@@ -4,10 +4,10 @@ export const SITE_URL = "https://www.udayandaschowdhury.site";
 // SEO metadata
 export const SITE_CONFIG = {
   name: "Udayan Das Chowdhury",
-  title: "Udayan Das Chowdhury — Senior Product Manager",
-  description: "Senior Product Manager specializing in Martech, CPaaS, and AI-driven user journeys. Portfolio showcasing innovative product solutions and business impact.",
+  title: "Udayan Das Chowdhury — Director of Products",
+  description: "Director of Products specializing in Martech, CPaaS, and AI-driven user journeys. Nearly a decade of experience building and scaling B2B SaaS platforms.",
   author: "Udayan Das Chowdhury",
-  jobTitle: "Senior Product Manager",
+  jobTitle: "Director of Products",
   keywords: [
     "Product Manager",
     "Martech",

@@ -33,7 +33,7 @@ const Hero = () => {
             className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-text"
           >
             <span className="block">Hi, I'm Udayan</span>
-            <span className="text-gradient">Product Manager</span>
+            <span className="text-gradient">Director of Products</span>
           </motion.h1>
           
           <motion.div

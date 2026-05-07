@@ -33,7 +33,7 @@ const About = () => {
           
           <div className="space-y-6 text-lg text-subt">
             <p>
-              I am a dynamic and results-driven Product Manager with nearly a decade of experience building and scaling B2B SaaS platforms across Martech and CPaaS ecosystems. Currently leading Netcore Cloud's WhatsApp Business API and omnichannel messaging stack, I have driven ARR growth from ₹1.5 CR to ₹100 CR and scaled WhatsApp-led marketing revenue from ₹24 CR to ₹75 Lakh+ MRR.
+              I am a dynamic and results-driven Product Manager with nearly a decade of experience building and scaling B2B SaaS platforms across Martech and CPaaS ecosystems. Currently serving as Director of Products at OneXtel, I am tasked with driving the next vision of products and changing trajectories — leveraging my deep experience in CPaaS to shape the future of business communications.
             </p>
             <p>
               With a strong technical foundation from BITS Pilani and an MBA in Tech & Marketing, I bridge strategy and execution — from API-first architecture design and AI-driven conversational commerce to journey automation and revenue attribution dashboards. My work has powered market-leading products such as Magic Cart Checkout, Cart Abandonment Automation, and a scalable chatbot platform integrating with WhatsApp Payments, RCS, Viber, Zalo, and TikTok.
