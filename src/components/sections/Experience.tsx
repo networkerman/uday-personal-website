@@ -80,7 +80,9 @@ const Experience = () => {
       type: "work",
       location: "Mumbai, Maharashtra, India",
       metrics: [
-        { value: '25', label: 'Plugin integrations', icon: <Plug className="h-4 w-4" /> }
+        { value: '25', label: 'Plugin integrations', icon: <Plug className="h-4 w-4" /> },
+        { value: '~75', label: 'Customers on plugins', icon: <Users className="h-4 w-4" /> },
+        { value: '15%', label: 'Of company revenue from plugins', icon: <Target className="h-4 w-4" /> }
       ],
       integrations: onextelIntegrations
     },
