@@ -41,8 +41,8 @@
     <meta name="twitter:site" content="@udayan_das" />
     
     <!-- Additional Meta Tags -->
-    <meta name="theme-color" content="#3b82f6" />
-    <meta name="msapplication-TileColor" content="#3b82f6" />
+    <meta name="theme-color" content="#ff5b1f" />
+    <meta name="msapplication-TileColor" content="#ff5b1f" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Udayan Das Chowdhury" />
@@ -91,22 +91,7 @@
           "name": "Udayan Das Chowdhury — Portfolio",
           "description": "Director of Products portfolio showcasing innovative product solutions and business impact",
           "publisher": { "@id": "https://www.udchowdhury.me#owner" },
-          "inLanguage": "en",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://www.udchowdhury.me/?s={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
-        },
-        {
-          "@type": "CreativeWork",
-          "@id": "https://www.udchowdhury.me/#project-magic-cart",
-          "url": "https://www.udchowdhury.me/#projects",
-          "name": "Magic Cart - 1-Click Checkout via WhatsApp",
-          "description": "Built a seamless WhatsApp-based checkout solution that increased checkout conversion by 32% and reduced cart abandonment by 45%.",
-          "creator": { "@id": "https://www.udchowdhury.me#owner" },
-          "datePublished": "2024-01-01",
-          "keywords": ["WhatsApp API", "E-commerce", "Checkout", "Conversion Optimization"]
+          "inLanguage": "en"
         },
         {
           "@type": "Organization",
@@ -123,12 +108,212 @@
       ]
     }
     </script>
+
+    <!-- Fonts and styles for the page -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/src/site/style.css" />
   </head>
 
   <body>
-    <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-    <script type="module" src="/src/main.tsx"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ticks" viewBox="0 0 22 14"><path d="m1.5 7.5 4 4 8-9M9.5 10.5l1.2 1L19 2.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m5.800 10.300 2.900 2.900 5.600-6" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<a class="sr" href="#whatsapp">Skip to the first stop</a>
+<header id="head">
+  <a class="me" href="#start">Udayan<span>&nbsp;Das Chowdhury</span></a>
+  <button type="button" data-open="quick">Quick read</button>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</header>
+
+<main>
+<div id="trip">
+  <svg id="route" aria-hidden="true"><path id="track"/><path id="done"/></svg>
+  <div id="rider" aria-hidden="true"><span data-msg></span></div>
+
+  <section id="start" data-hb="var(--orange)" data-ht="var(--ink)">
+    <h1>I build the first version. Then I build what it takes to scale it.</h1>
+    <div class="row">
+      <div>
+        <p class="role">I’m Udayan, a Director of Products in enterprise messaging. AI-native, and an engineer first.</p>
+        <p><button type="button" data-open="quick">In a hurry? Take the one-minute version</button></p>
+      </div>
+      <form class="compose" id="form">
+        <label for="msg">Send me a message, then follow where it goes</label>
+        <textarea id="msg" maxlength="80" rows="2" autocomplete="off" enterkeyhint="send">Show me what you build.</textarea>
+        <div class="foot">
+          <div class="ideas" id="ideas" role="group" aria-label="Or pick a message"></div>
+          <button id="send" type="submit"><span>Send</span><svg width="24" height="24"><use href="#i-send"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="stop" id="whatsapp" style="--c:var(--green)">
+    <p class="big" aria-hidden="true">WhatsApp</p>
+    <div class="say">
+      <p class="on">On WhatsApp</p>
+      <h2 tabindex="-1">Now the message is the shop.</h2>
+      <p>I worked on turning a chat into a shop. You find the thing, ask about it and pay for it, and you never leave the conversation.</p>
+      <button type="button" class="btn" data-open="0">Open the story</button>
+    </div>
+    <div class="scene">
+      <p class="tryit mid">Your message arrived. Now buy the lamp.</p>
+      <div class="phone"><div class="glass">
+        <div class="bar"><span class="face">L</span><div><b>Lamp &amp; Co.</b><small>Sample shop</small></div></div>
+        <div class="chat" id="shop" role="log" tabindex="0" aria-label="Sample shopping chat"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="stop flip" id="rcs" style="--c:var(--berry)">
+    <p class="big" aria-hidden="true">RCS</p>
+    <div class="say">
+      <p class="on">On RCS</p>
+      <h2 tabindex="-1">WhatsApp was down. You didn’t notice.</h2>
+      <p>Most companies buy each channel separately, with its own setup, approvals and reports. I lead product for a platform that brings them together, so a message always has another way through.</p>
+      <button type="button" class="btn" data-open="1">Open the story</button>
+    </div>
+    <div class="scene">
+      <p class="tryit">Switch a channel off and watch your message find another way.</p>
+      <div class="board">
+        <div id="lanes"></div>
+        <div class="got" id="got" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" id="truecaller" style="--c:var(--blue)">
+    <p class="big" aria-hidden="true">Truecaller</p>
+    <div class="say">
+      <p class="on">On Truecaller</p>
+      <h2 tabindex="-1">Same message. Now you know who sent it.</h2>
+      <p>Brands wanted to reach people here with a verified name and logo. We had no platform for it, so I built one with AI coding agents. It went from first code to beta in about six weeks.</p>
+      <button type="button" class="btn" data-open="2">Open the story</button>
+    </div>
+    <div class="scene" id="name">
+      <div class="seg" role="group" aria-label="Compare the sender">
+        <button type="button" data-known="0" aria-pressed="false">Unknown number</button>
+        <button type="button" data-known="1" aria-pressed="true">Verified name</button>
+      </div>
+      <div class="phone"><div class="glass night">
+        <p class="clock">9:41</p><p class="date">Tuesday morning</p>
+        <div class="note" aria-live="polite">
+          <span class="who" aria-hidden="true"></span>
+          <b></b><small></small><p data-msg></p>
+        </div>
+        <p class="ask"></p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="stop wide" id="plugins" style="--c:var(--ink)" data-port=".8">
+    <p class="big" aria-hidden="true">Plugins</p>
+    <div class="say">
+      <p class="on">Through a plugin</p>
+      <h2 tabindex="-1">Nobody wants one more login.</h2>
+      <p>Marketing teams want WhatsApp, RCS and SMS inside the tool where they already build campaigns. I lead that plugin library, and I still build connectors myself.</p>
+      <p class="quiet">25+ channel integrations across platforms.</p>
+      <button type="button" class="btn" data-open="3">Open the story</button>
+    </div>
+    <div class="scene">
+      <p class="tryit" id="toolsay">Pick the tool your team already uses, then send from it.</p>
+      <div class="tools" id="tools" role="group" aria-labelledby="toolsay"></div>
+      <div class="pipe" id="pipe">
+        <div class="node">
+          <h3 id="tool"></h3><small>Where the campaign lives</small>
+          <p class="q" data-msg></p>
+          <div class="stat"><span>Report</span><span id="rep" aria-live="polite"></span></div>
+          <button type="button" class="btn dark" id="fire"></button>
+        </div>
+        <div class="node">
+          <h3>The plugin</h3><small>Nobody has to see this part</small>
+          <ul>
+            <li><svg width="20" height="20"><use href="#i-ok"/></svg>Matches the fields</li>
+            <li><svg width="20" height="20"><use href="#i-ok"/></svg>Picks the channel</li>
+            <li><svg width="20" height="20"><use href="#i-ok"/></svg>Sends the result back</li>
+          </ul>
+        </div>
+        <div class="node">
+          <h3>Their phone</h3><small>What the customer sees</small>
+          <p class="m"><span data-msg></span><svg class="tick read" width="20" height="13"><use href="#i-ticks"/></svg></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop flip" id="teams" style="--c:var(--violet)">
+    <p class="big" aria-hidden="true">Teams</p>
+    <div class="say">
+      <p class="on">Past the people behind it</p>
+      <h2 tabindex="-1">Then I hand the tools to everyone else.</h2>
+      <p>I started bringing AI into the daily work of product, support, QA and design. An agent drafts the dull part. A person still decides what goes out.</p>
+      <button type="button" class="btn" data-open="4">Open the story</button>
+    </div>
+    <div class="scene">
+      <p class="tryit">You’re the reviewer. Does this change go live?</p>
+      <div class="doc" id="doc">
+        <span class="seal" aria-hidden="true">Published</span>
+        <h3>Sending your first message</h3>
+        <p>Everything you need to go from an empty account to a delivered message.</p>
+        <div class="edit">
+          <del>Ask your account manager for the latest PDF.</del>
+          <ins>Search this page, or ask your AI assistant. It reads the same docs you do.</ins>
+          <p class="by" id="by" aria-live="polite"></p>
+        </div>
+        <div class="acts" id="acts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" id="reply" data-hb="var(--orange)" data-ht="var(--ink)">
+    <p class="big" aria-hidden="true">Read</p>
+    <div class="say">
+      <p class="on">Delivered and read</p>
+      <h2 tabindex="-1">Your message made it. Here’s my reply.</h2>
+      <p>This one never left your screen. For a real conversation, find me on LinkedIn.</p>
+      <div class="out">
+        <a class="btn dark" href="https://www.linkedin.com/in/udayan-pm" target="_blank" rel="noopener">Message me on LinkedIn</a>
+        <button type="button" class="btn" id="again">Send another</button>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="phone"><div class="glass">
+        <div class="bar"><span class="face" style="background:var(--orange);color:var(--ink)">U</span><div><b>Udayan</b><small id="typing">Online</small></div></div>
+        <div class="chat" id="end" role="log" tabindex="0" aria-label="Reply from Udayan"></div>
+      </div></div>
+    </div>
+  </section>
+</div>
+
+<section id="about" data-hb="#fff" data-ht="var(--ink)">
+  <div>
+    <h2>An engineer who never liked the wait.</h2>
+    <p>Most product leaders hand over a document and wait. I started as a network engineer, so I build the first working version, put real messages through it, and find out what’s wrong in days.</p>
+    <p>That’s the easy part. Enterprises need roles, fallback, reporting, documentation and a named owner. So I build those too, and then I help the teams around me work the same way.</p>
+    <p>Away from work I fly, cook and take long drives.</p>
+  </div>
+  <ol class="path" id="path"></ol>
+</section>
+</main>
+
+<footer id="contact" data-hb="var(--ink)" data-ht="#fff">
+  <h2>Building something for enterprises? Let’s talk.</h2>
+  <div><a class="btn" href="mailto:networker.udayan@gmail.com">networker.udayan@gmail.com</a> <a class="btn" href="https://www.linkedin.com/in/udayan-pm" target="_blank" rel="noopener">linkedin.com/in/udayan-pm</a></div>
+  <p class="fine">The shop, phone number, document and reports on this page are made up to show how things work.</p>
+</footer>
+
+<nav id="bar" aria-label="Message tracker"><ol id="dots"></ol><button type="button" class="btn dark" id="next"></button></nav>
+<p class="sr" role="status" id="live"></p>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script type="module" src="/src/site/main.js"></script>
   </body>
 </html>
