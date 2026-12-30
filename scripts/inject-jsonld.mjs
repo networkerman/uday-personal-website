@@ -45,7 +45,7 @@ function websiteSchema(siteUrl) {
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     url: `${siteUrl}/`,
-    name: "Udayan — Product Manager Portfolio",
+    name: "Udayan Das Chowdhury — Portfolio",
     publisher: { "@id": `${siteUrl}/#me` },
     inLanguage: "en"
   };
@@ -75,7 +75,7 @@ function projectSchema(siteUrl, p) {
     headline: p.headline ?? p.name,
     description: p.description ?? "",
     url: `${siteUrl}/projects/${p.slug}`,
-    image: abs(siteUrl, p.image) ?? `${siteUrl}/og-image.jpg`,
+    image: abs(siteUrl, p.image) ?? `${siteUrl}/og-image.png`,
     datePublished: p.datePublished,
     dateModified: p.dateModified,
     author: { "@id": `${siteUrl}/#me` },

@@ -11,7 +11,7 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-bold text-gradient mb-4">Udayan Das Chowdhury</h3>
             <p className="text-sm text-subt mb-4">
-              Senior Product Manager specializing in Martech and CPaaS
+              Director of Products specializing in Martech and CPaaS
             </p>
           </div>
           

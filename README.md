@@ -2,7 +2,7 @@
 
 A modern, responsive portfolio website showcasing professional experience, projects, and expertise in Product Management, Martech, and CPaaS solutions.
 
-**Live URL**: https://www.udayandaschowdhury.site
+**Live URL**: https://www.udchowdhury.me
 
 ## ✨ Recent Updates
 
@@ -28,7 +28,7 @@ A modern, responsive portfolio website showcasing professional experience, proje
 - **Build Integration**: Automatic injection via postbuild hook
 
 ### 🌐 Domain & Redirects
-- **Custom Domain**: Configured for https://www.udayandaschowdhury.site
+- **Custom Domain**: Configured for https://www.udchowdhury.me
 - **Redirect System**: `_redirects` file for seamless domain redirection
 - **Cloudflare Bypass Protection**: Works at hosting level
 

@@ -1,5 +1,5 @@
 // Site configuration constants
-export const SITE_URL = "https://www.udayandaschowdhury.site";
+export const SITE_URL = "https://www.udchowdhury.me";
 
 // SEO metadata
 export const SITE_CONFIG = {
@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   author: "Udayan Das Chowdhury",
   jobTitle: "Director of Products",
   keywords: [
-    "Product Manager",
+    "Director of Products",
     "Martech",
     "CPaaS",
     "WhatsApp Business API",

@@ -7,6 +7,7 @@ import { Send, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 import { toast } from '../ui/use-toast';
 
 const CONTACT_WEBHOOK_URL = import.meta.env.VITE_CONTACT_WEBHOOK_URL || '';
+const CONTACT_EMAIL = 'networker.udayan@gmail.com';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -22,64 +23,57 @@ const Contact = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  const openEmailDraft = () => {
+    const subject = encodeURIComponent(formData.subject);
+    const body = encodeURIComponent(
+      `${formData.message}\n\n${formData.name}\n${formData.email}`
+    );
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  const sendToWebhook = async () => {
+    if (!CONTACT_WEBHOOK_URL) return false;
+    try {
+      const res = await fetch(CONTACT_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, submittedAt: new Date().toISOString() }),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    const sent = await sendToWebhook();
+    setIsSubmitting(false);
 
-    try {
-      const payload = {
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-        submittedAt: new Date().toISOString(),
-      };
-
-      let webhookOk = false;
-
-      if (CONTACT_WEBHOOK_URL) {
-        try {
-          const res = await fetch(CONTACT_WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-          webhookOk = res.ok;
-        } catch {
-          webhookOk = false;
-        }
-      }
-
+    if (sent) {
       toast({
-        title: webhookOk ? 'Message sent!' : 'Message recorded!',
-        description: webhookOk
-          ? "Thanks for reaching out. I'll get back to you soon."
-          : "Thanks! Your message has been recorded. I'll get back to you soon.",
+        title: 'Message sent!',
+        description: "Thanks for reaching out. I'll get back to you soon.",
       });
-
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      });
-    } catch {
-      toast({
-        title: 'Something went wrong',
-        description: 'Please try again or email me directly at networker.udayan@gmail.com',
-        variant: 'destructive',
-      });
-    } finally {
-      setIsSubmitting(false);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      return;
     }
+
+    // Not delivered: hand over to the visitor's email app and keep what they typed.
+    openEmailDraft();
+    toast({
+      title: 'One more step: send the email',
+      description: `Your message should open in your email app. If it doesn't, write to ${CONTACT_EMAIL}.`,
+    });
   };
-  
+
   const contactInfo = [
     {
       icon: <Mail className="h-5 w-5 text-accent" />,
       label: 'Email',
-      value: 'networker.udayan@gmail.com',
-      link: 'mailto:networker.udayan@gmail.com'
+      value: CONTACT_EMAIL,
+      link: `mailto:${CONTACT_EMAIL}`
     },
     {
       icon: <Phone className="h-5 w-5 text-accent" />,
@@ -203,7 +197,7 @@ const Contact = () => {
               
               <Button 
                 type="submit" 
-                className="w-full bg-button-bg text-white hover:bg-button-bg/90 px-5 py-3 text-sm font-medium" 
+                className="w-full bg-button-bg text-button-text hover:bg-button-bg/90 px-5 py-3 text-sm font-medium" 
                 disabled={isSubmitting}
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}

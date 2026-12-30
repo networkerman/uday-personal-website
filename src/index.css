@@ -52,7 +52,7 @@
     
     /* New Button Colors */
     --button-bg: 230 128 85;           /* rgb(230,128,85) - orange background */
-    --button-text: 230 128 85;         /* rgb(230,128,85) - orange text for better visibility */
+    --button-text: 20 15 10;           /* dark brown - readable on both the orange and cream backgrounds */
 
     /* Base theme tokens - Cosmic Orange Primary */
     --bg: 255 248 240;       /* Very light cosmic orange background */

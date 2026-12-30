@@ -287,7 +287,7 @@ export const projects: Project[] = [
       { icon: 'Users', value: '+40%', label: 'Addressable Audience' },
       { icon: 'Target', value: '3 stages', label: 'Earlier Engagement' },
     ],
-    image: 'https://images.unsplash.com/photo-1557200134-90327ee9f9f7',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f',
     tags: ['Netcore CE'],
   },
   {
@@ -313,7 +313,7 @@ export const projects: Project[] = [
     ],
     stack: ['AI/ML', 'NLP', 'Conversational Commerce', 'Product Discovery', 'Unbxd Search'],
     links: [
-      { label: 'Release Notes', url: 'https://docs.netcoreunbxd.com/docs/whats-new-2025' },
+      { label: 'Release Notes', url: 'https://docs.netcoreunbxd.com/docs/whats-new' },
       { label: 'Documentation', url: 'https://docs.netcoreunbxd.com/docs/shopping-assistant' },
       { label: 'Feature Overview', url: 'https://docs.netcoreunbxd.com/docs/search-preview' },
     ],
@@ -382,7 +382,7 @@ export const projects: Project[] = [
     ],
     stack: ['WhatsApp API', 'Email API', 'Behavioral Analytics', 'Journey Orchestration'],
     links: [
-      { label: 'Documentation', url: 'https://cedocs.netcorecloud.com/docs/journeys' },
+      { label: 'Documentation', url: 'https://cedocs.netcore.ai/docs/journey-overview' },
     ],
     metrics: [
       { icon: 'ShoppingCart', value: '28%', label: 'Cart Recovery Rate' },
@@ -414,7 +414,7 @@ export const projects: Project[] = [
     ],
     stack: ['WhatsApp Business API', 'Payment Gateway', 'Node.js', 'ChatGPT', 'E-commerce APIs'],
     links: [
-      { label: 'Documentation', url: 'https://cedocs.netcorecloud.com/docs/whatsapp-commerce' },
+      { label: 'WhatsApp Documentation', url: 'https://cedocs.netcore.ai/docs/whatsapp' },
     ],
     metrics: [
       { icon: 'TrendingUp', value: '+32%', label: 'Checkout Conversion' },
@@ -568,7 +568,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     links: [
-      { label: 'Documentation', url: 'https://cedocs.netcorecloud.com/docs/whatsapp-commerce' },
+      { label: 'WhatsApp Documentation', url: 'https://cedocs.netcore.ai/docs/whatsapp' },
     ],
     metrics: [
       { value: '+32%', label: 'Checkout Conversion' },
@@ -617,7 +617,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     links: [
-      { label: 'Documentation', url: 'https://cedocs.netcorecloud.com/docs/journeys' },
+      { label: 'Documentation', url: 'https://cedocs.netcore.ai/docs/journey-overview' },
     ],
     metrics: [
       { value: '28%', label: 'Recovery Rate' },

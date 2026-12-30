@@ -17,7 +17,7 @@ const Hero = () => {
   }, []);
   
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center bg-bg">
+    <section id="home" className="relative min-h-screen flex items-center justify-center bg-bg pt-24 pb-20">
       {/* Cosmic Orange gradient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"
            style={{
@@ -64,10 +64,10 @@ const Hero = () => {
             transition={{ delay: 0.3, duration: 0.5 }}
             className="flex flex-col sm:flex-row justify-center gap-4"
           >
-            <Button asChild className="px-5 py-3 text-sm font-medium bg-button-bg hover:bg-button-bg/90 transition-colors duration-200 rounded-xl2" style={{ color: 'rgb(254,241,59)' }}>
+            <Button asChild className="px-5 py-3 text-sm font-medium bg-button-bg hover:bg-button-bg/90 transition-colors duration-200 rounded-xl2 text-button-text">
               <a href="#projects"><span>Explore Projects</span></a>
             </Button>
-            <Button asChild className="px-5 py-3 text-sm font-medium bg-button-bg hover:bg-button-bg/90 transition-colors duration-200 rounded-xl2" style={{ color: 'rgb(254,241,59)' }}>
+            <Button asChild className="px-5 py-3 text-sm font-medium bg-button-bg hover:bg-button-bg/90 transition-colors duration-200 rounded-xl2 text-button-text">
               <a href="#contact"><span>Get in Touch</span></a>
             </Button>
           </motion.div>

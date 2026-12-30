@@ -60,14 +60,7 @@ const Experience = () => {
   const [showSkillFilters, setShowSkillFilters] = useState(false);
 
   // Published articles
-  const articles = [
-    {
-      title: "The End of Truecaller? How India's New Telecom Rules Might Erase It",
-      date: "October 2023",
-      summary: "A deep dive into how India's telecom regulations could impact apps like Truecaller.",
-      link: "https://www.linkedin.com/pulse/end-truecaller-indias-new-telecom-rules-might-erase-das-chowdhury-5ei4f/"
-    }
-  ];
+  const articles: { title: string; date: string; summary: string; link: string }[] = [];
 
   // Experience data (sorted with most recent first)
   const experiences: Experience[] = [
