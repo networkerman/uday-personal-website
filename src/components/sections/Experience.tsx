@@ -87,24 +87,6 @@ const Experience = () => {
       integrations: onextelIntegrations
     },
     {
-      title: "Senior Product Manager",
-      organization: "Netcore Cloud",
-      startDate: "May 2024",
-      endDate: "May 2026",
-      description: [
-        "Driving 10X growth through Product-Led Growth strategies",
-        "Building scalable growth engines and aligning cross-functional teams to a unified, user-driven vision"
-      ],
-      skills: ["Product-Led Growth", "Growth Strategy", "Team Leadership"],
-      side: "left",
-      type: "work",
-      location: "Mumbai, Maharashtra, India",
-      metrics: [
-        { value: '10X', label: 'Growth Target', icon: <Target className="h-4 w-4" /> },
-        { value: 'PLG', label: 'Strategy', icon: <Users className="h-4 w-4" /> }
-      ]
-    },
-    {
       title: "GrowthX Fellow",
       organization: "GrowthX®",
       startDate: "Feb 2024",
@@ -122,13 +104,14 @@ const Experience = () => {
       title: "Senior Product Manager",
       organization: "Netcore Cloud",
       startDate: "Mar 2023",
-      endDate: "May 2024",
+      endDate: "May 2026",
       description: [
         "Spearheaded the WhatsApp Ecosystem, establishing Netcore as a market leader",
         "Designed Magic Cart Checkout and Cart Abandonment journeys",
-        "Integrated WhatsApp Payments into ROI dashboards and launched a chatbot platform"
+        "Integrated WhatsApp Payments into ROI dashboards and launched a chatbot platform",
+        "Drove product-led growth strategies and built scalable growth engines, aligning cross-functional teams around users"
       ],
-      skills: ["WhatsApp Business API", "Product Strategy", "Team Leadership"],
+      skills: ["WhatsApp Business API", "Product Strategy", "Product-Led Growth", "Growth Strategy", "Team Leadership"],
       side: "left",
       type: "work",
       location: "Mumbai, Maharashtra, India",
@@ -462,8 +445,8 @@ const Experience = () => {
             isFiltering ? "opacity-50 scale-98" : "opacity-100 scale-100"
           )}
         >
-          {/* Fixed Year Indicators */}
-          <div className="sticky top-20 h-0 z-10 pointer-events-none">
+          {/* Fixed Year Indicators (hidden on phones, where it would cover the full-width cards) */}
+          <div className="sticky top-20 h-0 z-10 pointer-events-none hidden md:block">
             <div className="absolute left-1/2 transform -translate-x-1/2 bg-button-bg/10 shadow-sm border border-button-bg/20 rounded-full px-4 py-1 text-sm font-medium text-text transition-all duration-300">
               {/* If the visible year is the current year or any item has 'Present' as end date, show 'Present (YEAR)' */}
               {visibleYear === new Date().getFullYear() ? 

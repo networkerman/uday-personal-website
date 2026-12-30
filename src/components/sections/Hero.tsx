@@ -115,7 +115,7 @@ function NetcoreGrowth() {
         <ArrowRight role="img" aria-label="to" className="h-8 w-8 shrink-0 rotate-90 text-text sm:rotate-0" />
         <div>
           <p className="text-4xl font-bold text-text md:text-5xl">₹500 CR</p>
-          <p className="mt-1 text-sm text-subt">Cumulative over five years, across products I led</p>
+          <p className="mt-1 text-sm text-subt">Cumulative revenue over five years, across products I led</p>
         </div>
       </div>
     </div>
