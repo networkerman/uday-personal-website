@@ -4,11 +4,12 @@ import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { 
   BadgeIndianRupee, Building, Award, GraduationCap, Briefcase, 
-  Rocket, ExternalLink, Users, Target, Filter 
+  Rocket, ExternalLink, Users, Target, Filter, Plug 
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { onextelIntegrations, type Integration } from "@/lib/onextel";
 
 // Experience type definitions
 interface Experience {
@@ -22,6 +23,7 @@ interface Experience {
   type: 'work' | 'education' | 'internship' | 'fellowship' | 'entrepreneurial';
   location?: string;
   metrics?: { value: string; label: string; icon: JSX.Element }[];
+  integrations?: Integration[];
 }
 
 // Get color based on experience type
@@ -70,7 +72,7 @@ const Experience = () => {
       startDate: "May 2026",
       endDate: "Present",
       description: [
-        "Tasked with driving the next vision of Products and changing trajectories at OneXtel",
+        "Leading product at OneXtel, including 25 plugin integrations",
         "Leveraging deep CPaaS experience to shape the future of business communications and product strategy"
       ],
       skills: ["Product Strategy", "CPaaS", "Vision & Leadership", "Business Communications"],
@@ -78,9 +80,9 @@ const Experience = () => {
       type: "work",
       location: "Mumbai, Maharashtra, India",
       metrics: [
-        { value: 'CPaaS', label: 'Domain', icon: <Target className="h-4 w-4" /> },
-        { value: 'Vision', label: 'Product Strategy', icon: <Users className="h-4 w-4" /> }
-      ]
+        { value: '25', label: 'Plugin integrations', icon: <Plug className="h-4 w-4" /> }
+      ],
+      integrations: onextelIntegrations
     },
     {
       title: "Senior Growth Product Manager",
@@ -549,6 +551,26 @@ const Experience = () => {
                     <p className="text-subt line-clamp-2">
                       {exp.description[0]}
                     </p>
+
+                    {exp.integrations && (
+                      <div className="mt-4 border-t border-button-bg/20 pt-4">
+                        <p className="mb-3 text-sm font-medium text-text">Integrations include</p>
+                        <ul className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3">
+                          {exp.integrations.map((item) => (
+                            <li key={item.name} className="flex min-h-12 flex-col items-center justify-center gap-1 text-center">
+                              {item.logo ? (
+                                <img src={item.logo} alt={item.name} loading="lazy" className="h-7 w-auto max-w-full object-contain" />
+                              ) : (
+                                <span className="font-semibold text-text">{item.name}</span>
+                              )}
+                              {item.caption && (
+                                <span aria-hidden="true" className="text-xs text-subt">{item.caption}</span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 </HoverCardTrigger>
                 
