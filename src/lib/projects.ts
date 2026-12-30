@@ -454,7 +454,7 @@ export const caseStudies: CaseStudy[] = [
         metrics: [
           { icon: 'TrendingUp', value: '2.6×', label: 'Conversion Growth' },
           { icon: 'BadgeIndianRupee', value: '12.8×', label: 'ROI' },
-          { icon: 'Target', value: '94%', label: 'Engagement Surge' },
+          { icon: 'Target', value: '1.8×', label: 'Engagement Lift' },
         ],
       },
       {
@@ -468,12 +468,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     links: [
       { label: 'Full Case Study', url: 'https://docs.google.com/presentation/d/1bCsOv0dtyABHgkm-xwRY-2H4z4udVCpDT0TTPVbax2M/edit' },
-      { label: 'Success Story', url: 'https://netcorecloud.com/success-story/tobi-achieves-94-x-surge-in-engagement-using-netcore-cloud/' },
     ],
     metrics: [
       { value: '2.6×', label: 'Conversion Growth' },
       { value: '12.8×', label: 'ROI' },
-      { value: '94%', label: 'Engagement Surge' },
+      { value: '1.8×', label: 'Engagement Lift' },
     ],
   },
   {
