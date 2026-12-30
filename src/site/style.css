@@ -291,7 +291,7 @@ header>a:not(.me):hover{text-decoration:underline;text-underline-offset:5px;text
 .path time{color:var(--mute)}
 footer{background:var(--ink);color:#fff;padding:clamp(64px,11vh,120px) var(--pad) 110px;position:relative;z-index:2;--ring:#fff;scroll-margin-top:var(--head)}
 /* the page behind is orange, so cover the half pixel that zoomed screens leave at the edges */
-footer{box-shadow:2px 2px 0 var(--ink)}#about{box-shadow:2px 0 0 #fff}
+footer{box-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink)}#about{box-shadow:2px 0 0 #fff}
 footer h2{font-size:clamp(38px,5vw,76px);max-width:12em;margin-bottom:28px}
 footer .fine{font-size:15px;color:#c9c0b9;max-width:44em;margin-top:34px}
 
