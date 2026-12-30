@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Button } from '../ui/button';
 import { motion } from 'framer-motion';
 
@@ -80,8 +80,8 @@ const Hero = () => {
             className="mt-16 p-6 md:p-8 glass"
           >
             <div className="text-sm uppercase tracking-widest text-subt">Highlights</div>
-            <div className="mt-3 grid gap-6 sm:grid-cols-3">
-              <Metric label="Cumulative over 5 years at Netcore" value="₹500 CR" />
+            <NetcoreGrowth />
+            <div className="mt-4 grid grid-cols-2 gap-4">
               <Metric label="Hero Products" value="11" />
               <Metric label="MartechAI Award" value="2025" />
             </div>
@@ -93,7 +93,7 @@ const Hero = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.5 }}
-        href="#growth" 
+        href="#about" 
         className="absolute bottom-4 left-1/2 transform -translate-x-1/2 animate-float"
       >
         <ArrowDown className="h-8 w-8 text-accent" />
@@ -101,6 +101,26 @@ const Hero = () => {
     </section>
   );
 };
+
+// The start is ARR and the end is a five-year total, so each keeps its own label.
+function NetcoreGrowth() {
+  return (
+    <div className="mt-3 rounded-xl2 border border-button-bg/40 bg-button-bg/10 p-5">
+      <p className="text-sm font-medium text-text">Five years at Netcore</p>
+      <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-8">
+        <div>
+          <p className="text-3xl font-semibold text-text">₹2 CR</p>
+          <p className="mt-1 text-sm text-subt">ARR at the start</p>
+        </div>
+        <ArrowRight role="img" aria-label="to" className="h-8 w-8 shrink-0 rotate-90 text-text sm:rotate-0" />
+        <div>
+          <p className="text-4xl font-bold text-text md:text-5xl">₹500 CR</p>
+          <p className="mt-1 text-sm text-subt">Cumulative over five years, across channels</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
