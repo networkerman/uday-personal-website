@@ -133,8 +133,7 @@ const Experience = () => {
       type: "work",
       location: "Mumbai, Maharashtra, India",
       metrics: [
-        { value: '₹100 CR', label: 'ARR Impact', icon: <BadgeIndianRupee className="h-4 w-4" /> },
-        { value: '22%', label: 'QoQ Growth', icon: <Target className="h-4 w-4" /> }
+        { value: '₹100 CR', label: 'ARR Impact', icon: <BadgeIndianRupee className="h-4 w-4" /> }
       ]
     },
     {
@@ -196,6 +195,16 @@ const Experience = () => {
       side: "right",
       type: "internship",
       location: "Delhi, India"
+    },
+    {
+      title: "MBA, Marketing",
+      organization: "Birla Institute of Technology and Science, Pilani",
+      startDate: "2019",
+      endDate: "2021",
+      description: ["Bronze medallist. Major in Marketing, minor in Data Analytics."],
+      skills: ["Marketing", "Data Analytics"],
+      side: "right",
+      type: "education"
     },
     {
       title: "Founder - ProductX Club",
@@ -301,12 +310,12 @@ const Experience = () => {
     const years = new Set<number>();
     experiences.forEach(exp => {
       // Add start year
-      const startYear = parseInt(exp.startDate.split(' ')[1]);
+      const startYear = parseInt(exp.startDate.split(' ').pop());
       if (!isNaN(startYear)) years.add(startYear);
       
       // Add end year (if not 'Present')
       if (exp.endDate.toLowerCase() !== 'present') {
-        const endYear = parseInt(exp.endDate.split(' ')[1]);
+        const endYear = parseInt(exp.endDate.split(' ').pop());
         if (!isNaN(endYear)) years.add(endYear);
       } else {
         // If 'Present', add current year
@@ -469,7 +478,7 @@ const Experience = () => {
           {filteredExperiences.map((exp, index) => (
             <div 
               key={`${exp.organization}-${exp.title}`}
-              data-year={exp.endDate === 'Present' ? new Date().getFullYear() : parseInt(exp.startDate.split(' ')[1]) || new Date().getFullYear()}
+              data-year={exp.endDate === 'Present' ? new Date().getFullYear() : parseInt(exp.startDate.split(' ').pop()) || new Date().getFullYear()}
               className={cn(
                 "timeline-item relative mb-12 transition-all duration-500 ease-in-out",
                 // Force education to right, work to left, others follow their set side
