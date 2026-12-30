@@ -1,6 +1,7 @@
 
 import Layout from '../components/Layout';
 import Hero from '../components/sections/Hero';
+import NetcoreGrowth from '../components/sections/NetcoreGrowth';
 import About from '../components/sections/About';
 import Projects from '../components/sections/Projects';
 import Experience from '../components/sections/Experience';
@@ -11,6 +12,7 @@ const Index = () => {
   return (
     <Layout>
       <Hero />
+      <NetcoreGrowth />
       <About />
       <Experience />
       <Projects />

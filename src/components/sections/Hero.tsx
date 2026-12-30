@@ -81,7 +81,7 @@ const Hero = () => {
           >
             <div className="text-sm uppercase tracking-widest text-subt">Highlights</div>
             <div className="mt-3 grid gap-6 sm:grid-cols-3">
-              <Metric label="ARR Impact" value="₹100 CR" />
+              <Metric label="Cumulative over 5 years at Netcore" value="₹500 CR" />
               <Metric label="Hero Products" value="11" />
               <Metric label="MartechAI Award" value="2025" />
             </div>
@@ -93,7 +93,7 @@ const Hero = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.5 }}
-        href="#about" 
+        href="#growth" 
         className="absolute bottom-4 left-1/2 transform -translate-x-1/2 animate-float"
       >
         <ArrowDown className="h-8 w-8 text-accent" />

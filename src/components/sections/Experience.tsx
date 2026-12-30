@@ -144,7 +144,7 @@ const Experience = () => {
       endDate: "Mar 2023",
       description: [
         "Built a scalable Journey Automation Platform integrating WhatsApp, Viber, RCS, and Zalo",
-        "Grew WhatsApp revenue from ₹24 CR to ₹52 CR ARR by 2023, with double-digit quarter-on-quarter growth",
+        "Grew WhatsApp revenue to ₹52 CR ARR by 2023, with double-digit quarter-on-quarter growth",
         "Led integration of WhatsApp into the Campaign Module and delivered interactive features",
         "Rolled out deflector APIs and attribution dashboards"
       ],
