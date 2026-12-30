@@ -87,7 +87,7 @@ header>a:not(.me):hover{text-decoration:underline;text-underline-offset:5px;text
 #send:active{transform:scale(.93)}
 .code{background:#062a21;color:#e9fff2;border-radius:18px 18px 18px 5px;padding:10px 12px;font:500 13.2px/1.5 var(--mono);overflow-wrap:anywhere}
 .code div{border-radius:6px;padding:1px 6px;margin:0 -6px;transition:background 260ms,color 260ms}
-.code i{font-style:normal;color:#ffb27d}.code u{text-decoration:none;color:#8fd6b4}
+.code i{white-space:nowrap;font-style:normal;color:#ffb27d}.code u{text-decoration:none;color:#8fd6b4}
 .code .lit{background:var(--mint);color:#0b2e20}.code .lit i{color:#9a3a05}.code .lit u{color:#0b5342}
 #three{display:flex;flex-direction:column;gap:9px}
 .b small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
