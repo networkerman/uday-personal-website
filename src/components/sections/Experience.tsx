@@ -233,7 +233,7 @@ const Experience = () => {
     },
     {
       title: "B.Tech, Electronics and Computer Sciences",
-      organization: "Vishwakarma Institute of Information Technology",
+      organization: "Vishwakarma Institute of Technology",
       startDate: "Aug 2013",
       endDate: "May 2017",
       description: ["Graduated with distinction in Electronics and Computer Sciences."],

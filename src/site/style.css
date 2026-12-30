@@ -59,6 +59,8 @@ header>a:not(.me):hover{text-decoration:underline;text-underline-offset:5px;text
 .id b{display:block;font:700 24px/1.1 var(--display);letter-spacing:-.02em}
 .id span{font-size:18px;line-height:1.35}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+/* the résumé: in the header on computers, under the name where the header has no room */
+.cv{display:none;position:relative;font-weight:600;font-size:15px;line-height:20px;text-underline-offset:4px;text-decoration-thickness:2px}.cv::after{content:"";position:absolute;inset:-12px -10px}
 
 .lvl{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;contain:layout style;color:var(--ink);--ring:var(--ink)}
 .lvl.in{visibility:visible}.lvl:not(.in) .scr{visibility:hidden}
@@ -288,6 +290,8 @@ header>a:not(.me):hover{text-decoration:underline;text-underline-offset:5px;text
 .path b{font:700 23px/1.15 var(--display);display:block;margin-bottom:3px}
 .path time{color:var(--mute)}
 footer{background:var(--ink);color:#fff;padding:clamp(64px,11vh,120px) var(--pad) 110px;position:relative;z-index:2;--ring:#fff;scroll-margin-top:var(--head)}
+/* the page behind is orange, so cover the half pixel that zoomed screens leave at the edges */
+footer{box-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink)}#about{box-shadow:2px 0 0 #fff}
 footer h2{font-size:clamp(38px,5vw,76px);max-width:12em;margin-bottom:28px}
 footer .fine{font-size:15px;color:#c9c0b9;max-width:44em;margin-top:34px}
 
@@ -362,6 +366,7 @@ dialog::backdrop{background:rgb(10 8 7/.55)}
 .m .words.hero h1{font-size:clamp(33px,9.6vw,56px);line-height:.98}
 .m .words.hero p{margin-top:8px}
 .m .id{gap:12px;margin-bottom:12px}.m .id .face{width:76px;height:76px;font-size:34px}
+.m .cv{display:inline-block;margin-top:2px}
 .m .id b{font-size:19px}.m .id span{font-size:15px;line-height:1.25;display:block}
 .m .acts{margin-top:10px;gap:8px}.m .acts .btn{padding:0 16px;font-size:15px}
 .m #c0,.m #c1,.m #c2,.m #c3,.m #c4{width:350px;height:var(--h)}
@@ -438,7 +443,7 @@ dialog::backdrop{background:rgb(10 8 7/.55)}
 /* short, wide windows and phones held sideways: words beside the scene */
 .s .words{left:var(--pad);right:auto;width:40%;top:50%;transform:translateY(-50%)}.s .words:not(.hero,[data-w=reply]){top:calc(50% + 14px)}
 .s .words h2{font-size:clamp(22px,3.5vw,36px)}.s .words p{font-size:clamp(14px,1.75vw,17px);line-height:1.36;margin-top:7px}.s .words .more{font-size:clamp(14px,1.7vw,16px);line-height:20px}
-.s .words.hero{width:40%}.s .words.hero h1{font-size:clamp(25px,4.1vw,44px)}.s .id .face{width:46px;height:46px}.s .id{margin-bottom:9px;gap:10px}.s .id b{font-size:16px}.s .id span{font-size:13.5px}
+.s .words.hero{width:40%}.s .words.hero h1{font-size:clamp(25px,4.1vw,44px)}.s .id .face{width:46px;height:46px}.s .id{margin-bottom:9px;gap:10px}.s .cv{font-size:14px;line-height:18px;margin-top:1px}.s .id b{font-size:16px}.s .id span{font-size:13.5px}
 .s #flip button{min-height:40px}.s #bar{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
 
