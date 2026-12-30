@@ -379,7 +379,7 @@ dialog::backdrop{background:rgb(10 8 7/.55)}
 .m #c1 h3,.m #c2 .t2{left:14px;top:12px;font-size:18px}
 .m #c2 .t2 small{font-size:13px;margin-left:6px}
 .m #run{right:6px;top:0;font-size:15px;padding:0 13px;min-height:42px;background:none;text-decoration:underline;text-underline-offset:5px}.m #again1{right:92px;top:0;font-size:14px;min-height:42px;padding:0 6px}
-.m #s0{left:12px;top:72px;width:80px}.m #s0n{left:12px;top:51px;width:80px;font-size:13px;text-align:left}.m #s0s{left:12px;top:calc(77px + var(--sh,110px));width:112px;text-align:left;font-size:12.5px}
+.m #s0{left:12px;top:72px;width:80px}.m #s0n{left:12px;top:51px;width:80px;font-size:13px;text-align:left}.m #s0s{left:12px;top:calc(77px + var(--sh,110px));width:86px;text-align:left;font-size:12.5px}
 .m #kit{left:8px;right:8px;top:auto;bottom:65px;width:auto;flex-direction:row;gap:5px}.m #kit p{display:none}
 .m .k{flex:1;padding:0 2px;text-align:center;font-size:13.5px;min-height:46px;border-radius:14px 14px 14px 4px}.m .fullk{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.m .shortk{display:inline}
 .m .nd{padding:0 9px;border-radius:14px 14px 14px 4px}.m .nd b{font-size:14.5px}.m .nd button{right:-17px}.m .nd small{display:none}
