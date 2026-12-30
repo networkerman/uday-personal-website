@@ -72,7 +72,7 @@ const Experience = () => {
       startDate: "May 2026",
       endDate: "Present",
       description: [
-        "Leading product at OneXtel, including 25 plugin integrations",
+        "Leading product at OneXtel, including 25+ channel integrations across platforms",
         "Leveraging deep CPaaS experience to shape the future of business communications and product strategy"
       ],
       skills: ["Product Strategy", "CPaaS", "Vision & Leadership", "Business Communications"],
@@ -80,7 +80,7 @@ const Experience = () => {
       type: "work",
       location: "Mumbai, Maharashtra, India",
       metrics: [
-        { value: '25', label: 'Plugin integrations', icon: <Plug className="h-4 w-4" /> },
+        { value: '25+', label: 'Channel integrations across platforms', icon: <Plug className="h-4 w-4" /> },
         { value: '~75', label: 'Customers on plugins', icon: <Users className="h-4 w-4" /> },
         { value: '15%', label: 'Of company revenue from plugins', icon: <Target className="h-4 w-4" /> }
       ],
