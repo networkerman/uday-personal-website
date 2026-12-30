@@ -22,7 +22,13 @@ async function deliver(data) {
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(form));
+  const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+  const empty = Object.keys(data).find((k) => !data[k]);
+  if (empty) {
+    form.elements[empty].value = '';
+    form.reportValidity();
+    return;
+  }
   button.disabled = true;
   button.textContent = 'Sending';
   note.textContent = '';
