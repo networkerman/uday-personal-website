@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Button } from '../ui/button';
 import { motion } from 'framer-motion';
 
@@ -17,7 +17,7 @@ const Hero = () => {
   }, []);
   
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center bg-bg">
+    <section id="home" className="relative min-h-screen flex items-center justify-center bg-bg pt-24 pb-20">
       {/* Cosmic Orange gradient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"
            style={{
@@ -64,10 +64,10 @@ const Hero = () => {
             transition={{ delay: 0.3, duration: 0.5 }}
             className="flex flex-col sm:flex-row justify-center gap-4"
           >
-            <Button asChild className="px-5 py-3 text-sm font-medium bg-button-bg hover:bg-button-bg/90 transition-colors duration-200 rounded-xl2" style={{ color: 'rgb(254,241,59)' }}>
+            <Button asChild className="px-5 py-3 text-sm font-medium bg-button-bg hover:bg-button-bg/90 transition-colors duration-200 rounded-xl2 text-button-text">
               <a href="#projects"><span>Explore Projects</span></a>
             </Button>
-            <Button asChild className="px-5 py-3 text-sm font-medium bg-button-bg hover:bg-button-bg/90 transition-colors duration-200 rounded-xl2" style={{ color: 'rgb(254,241,59)' }}>
+            <Button asChild className="px-5 py-3 text-sm font-medium bg-button-bg hover:bg-button-bg/90 transition-colors duration-200 rounded-xl2 text-button-text">
               <a href="#contact"><span>Get in Touch</span></a>
             </Button>
           </motion.div>
@@ -80,8 +80,8 @@ const Hero = () => {
             className="mt-16 p-6 md:p-8 glass"
           >
             <div className="text-sm uppercase tracking-widest text-subt">Highlights</div>
-            <div className="mt-3 grid gap-6 sm:grid-cols-3">
-              <Metric label="ARR Impact" value="₹100 CR" />
+            <NetcoreGrowth />
+            <div className="mt-4 grid grid-cols-2 gap-4">
               <Metric label="Hero Products" value="11" />
               <Metric label="MartechAI Award" value="2025" />
             </div>
@@ -101,6 +101,26 @@ const Hero = () => {
     </section>
   );
 };
+
+// The start is ARR and the end is a five-year total, so each keeps its own label.
+function NetcoreGrowth() {
+  return (
+    <div className="mt-3 rounded-xl2 border border-button-bg/40 bg-button-bg/10 p-5">
+      <p className="text-sm font-medium text-text">Five years at Netcore</p>
+      <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-8">
+        <div>
+          <p className="text-3xl font-semibold text-text">₹2 CR</p>
+          <p className="mt-1 text-sm text-subt">ARR at the start</p>
+        </div>
+        <ArrowRight role="img" aria-label="to" className="h-8 w-8 shrink-0 rotate-90 text-text sm:rotate-0" />
+        <div>
+          <p className="text-4xl font-bold text-text md:text-5xl">₹500 CR</p>
+          <p className="mt-1 text-sm text-subt">Cumulative revenue over five years, across products I led</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (

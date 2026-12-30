@@ -2,7 +2,19 @@
 
 A modern, responsive portfolio website showcasing professional experience, projects, and expertise in Product Management, Martech, and CPaaS solutions.
 
-**Live URL**: https://www.udayandaschowdhury.site
+**Live URL**: https://www.udchowdhury.me
+
+## The home page
+
+The home page is one story, "Follow one message": a visitor's message travels from one phone, to a journey, to a business, to the whole system, and a reply comes back.
+
+- `index.html`: page details, share preview and the page's markup
+- `src/site/style.css`: styles
+- `src/site/main.js`: the scenes, the camera and the demos, in plain JavaScript
+- `src/site/contact.js`: the contact form, which uses `VITE_CONTACT_WEBHOOK_URL` and falls back to an email draft
+- `public/`: photos, the short clip and partner logos
+
+Everything plays by itself while people scroll, and visitors who ask for less motion get the finished pictures. The earlier React page is still in `src/` and is no longer loaded.
 
 ## ✨ Recent Updates
 
@@ -28,7 +40,7 @@ A modern, responsive portfolio website showcasing professional experience, proje
 - **Build Integration**: Automatic injection via postbuild hook
 
 ### 🌐 Domain & Redirects
-- **Custom Domain**: Configured for https://www.udayandaschowdhury.site
+- **Custom Domain**: Configured for https://www.udchowdhury.me
 - **Redirect System**: `_redirects` file for seamless domain redirection
 - **Cloudflare Bypass Protection**: Works at hosting level
 

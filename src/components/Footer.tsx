@@ -11,7 +11,7 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-bold text-gradient mb-4">Udayan Das Chowdhury</h3>
             <p className="text-sm text-subt mb-4">
-              Senior Product Manager specializing in Martech and CPaaS
+              Director of Products specializing in Martech and CPaaS
             </p>
           </div>
           
@@ -42,7 +42,7 @@ const Footer = () => {
             <ul className="space-y-2">
               <li>
                 <a 
-                  href="https://www.linkedin.com/in/udayan-PM/" 
+                  href="https://www.linkedin.com/in/udayan-pm/" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="flex items-center text-sm text-subt hover:text-accent transition-colors"

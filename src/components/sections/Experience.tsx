@@ -4,11 +4,12 @@ import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { 
   BadgeIndianRupee, Building, Award, GraduationCap, Briefcase, 
-  Rocket, ExternalLink, Users, Target, Filter 
+  Rocket, ExternalLink, Users, Target, Filter, Plug 
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { onextelIntegrations, type Integration } from "@/lib/onextel";
 
 // Experience type definitions
 interface Experience {
@@ -22,6 +23,7 @@ interface Experience {
   type: 'work' | 'education' | 'internship' | 'fellowship' | 'entrepreneurial';
   location?: string;
   metrics?: { value: string; label: string; icon: JSX.Element }[];
+  integrations?: Integration[];
 }
 
 // Get color based on experience type
@@ -60,14 +62,7 @@ const Experience = () => {
   const [showSkillFilters, setShowSkillFilters] = useState(false);
 
   // Published articles
-  const articles = [
-    {
-      title: "The End of Truecaller? How India's New Telecom Rules Might Erase It",
-      date: "October 2023",
-      summary: "A deep dive into how India's telecom regulations could impact apps like Truecaller.",
-      link: "https://www.linkedin.com/pulse/end-truecaller-indias-new-telecom-rules-might-erase-das-chowdhury-5ei4f/"
-    }
-  ];
+  const articles: { title: string; date: string; summary: string; link: string }[] = [];
 
   // Experience data (sorted with most recent first)
   const experiences: Experience[] = [
@@ -77,7 +72,7 @@ const Experience = () => {
       startDate: "May 2026",
       endDate: "Present",
       description: [
-        "Tasked with driving the next vision of Products and changing trajectories at OneXtel",
+        "Leading product at OneXtel, including 25+ channel integrations across platforms",
         "Leveraging deep CPaaS experience to shape the future of business communications and product strategy"
       ],
       skills: ["Product Strategy", "CPaaS", "Vision & Leadership", "Business Communications"],
@@ -85,27 +80,11 @@ const Experience = () => {
       type: "work",
       location: "Mumbai, Maharashtra, India",
       metrics: [
-        { value: 'CPaaS', label: 'Domain', icon: <Target className="h-4 w-4" /> },
-        { value: 'Vision', label: 'Product Strategy', icon: <Users className="h-4 w-4" /> }
-      ]
-    },
-    {
-      title: "Senior Growth Product Manager",
-      organization: "Netcore Cloud",
-      startDate: "May 2024",
-      endDate: "May 2026",
-      description: [
-        "Driving 10X growth through Product-Led Growth strategies",
-        "Building scalable growth engines and aligning cross-functional teams to a unified, user-driven vision"
+        { value: '25+', label: 'Channel integrations across platforms', icon: <Plug className="h-4 w-4" /> },
+        { value: '~75', label: 'Customers on plugins', icon: <Users className="h-4 w-4" /> },
+        { value: '15%', label: 'Of company revenue from plugins', icon: <Target className="h-4 w-4" /> }
       ],
-      skills: ["Product-Led Growth", "Growth Strategy", "Team Leadership"],
-      side: "left",
-      type: "work",
-      location: "Mumbai, Maharashtra, India",
-      metrics: [
-        { value: '10X', label: 'Growth Target', icon: <Target className="h-4 w-4" /> },
-        { value: 'PLG', label: 'Strategy', icon: <Users className="h-4 w-4" /> }
-      ]
+      integrations: onextelIntegrations
     },
     {
       title: "GrowthX Fellow",
@@ -125,19 +104,19 @@ const Experience = () => {
       title: "Senior Product Manager",
       organization: "Netcore Cloud",
       startDate: "Mar 2023",
-      endDate: "May 2024",
+      endDate: "May 2026",
       description: [
         "Spearheaded the WhatsApp Ecosystem, establishing Netcore as a market leader",
         "Designed Magic Cart Checkout and Cart Abandonment journeys",
-        "Integrated WhatsApp Payments into ROI dashboards and launched a chatbot platform"
+        "Integrated WhatsApp Payments into ROI dashboards and launched a chatbot platform",
+        "Drove product-led growth strategies and built scalable growth engines, aligning cross-functional teams around users"
       ],
-      skills: ["WhatsApp Business API", "Product Strategy", "Team Leadership"],
+      skills: ["WhatsApp Business API", "Product Strategy", "Product-Led Growth", "Growth Strategy", "Team Leadership"],
       side: "left",
       type: "work",
       location: "Mumbai, Maharashtra, India",
       metrics: [
-        { value: '₹100 CR', label: 'ARR Impact', icon: <BadgeIndianRupee className="h-4 w-4" /> },
-        { value: '22%', label: 'QoQ Growth', icon: <Target className="h-4 w-4" /> }
+        { value: '₹100 CR', label: 'ARR Impact', icon: <BadgeIndianRupee className="h-4 w-4" /> }
       ]
     },
     {
@@ -147,6 +126,7 @@ const Experience = () => {
       endDate: "Mar 2023",
       description: [
         "Built a scalable Journey Automation Platform integrating WhatsApp, Viber, RCS, and Zalo",
+        "Grew WhatsApp revenue to ₹52 CR ARR by 2023, with double-digit quarter-on-quarter growth",
         "Led integration of WhatsApp into the Campaign Module and delivered interactive features",
         "Rolled out deflector APIs and attribution dashboards"
       ],
@@ -155,8 +135,8 @@ const Experience = () => {
       type: "work",
       location: "Gurugram, Haryana, India",
       metrics: [
-        { value: '₹45 CR', label: 'ARR Impact', icon: <BadgeIndianRupee className="h-4 w-4" /> },
-        { value: '18%', label: 'QoQ Growth', icon: <Target className="h-4 w-4" /> }
+        { value: '₹52 CR', label: 'WhatsApp ARR, 2023', icon: <BadgeIndianRupee className="h-4 w-4" /> },
+        { value: 'Double-digit', label: 'QoQ Growth', icon: <Target className="h-4 w-4" /> }
       ]
     },
     {
@@ -198,6 +178,16 @@ const Experience = () => {
       side: "right",
       type: "internship",
       location: "Delhi, India"
+    },
+    {
+      title: "MBA, Marketing",
+      organization: "Birla Institute of Technology and Science, Pilani",
+      startDate: "2019",
+      endDate: "2021",
+      description: ["Bronze medallist. Major in Marketing, minor in Data Analytics."],
+      skills: ["Marketing", "Data Analytics"],
+      side: "right",
+      type: "education"
     },
     {
       title: "Founder - ProductX Club",
@@ -242,12 +232,12 @@ const Experience = () => {
       location: "Pune, Maharashtra, India"
     },
     {
-      title: "B.Tech, Computer Engineering",
+      title: "B.Tech, Electronics and Computer Sciences",
       organization: "Vishwakarma Institute of Information Technology",
       startDate: "Aug 2013",
       endDate: "May 2017",
-      description: ["Graduated with distinction, focusing on computer engineering and network security."],
-      skills: ["Computer Engineering", "Network Security", "Programming"],
+      description: ["Graduated with distinction in Electronics and Computer Sciences."],
+      skills: ["Electronics and Computer Sciences", "Network Security", "Programming"],
       side: "left",
       type: "education",
       location: "Pune, Maharashtra, India"
@@ -303,12 +293,12 @@ const Experience = () => {
     const years = new Set<number>();
     experiences.forEach(exp => {
       // Add start year
-      const startYear = parseInt(exp.startDate.split(' ')[1]);
+      const startYear = parseInt(exp.startDate.split(' ').pop());
       if (!isNaN(startYear)) years.add(startYear);
       
       // Add end year (if not 'Present')
       if (exp.endDate.toLowerCase() !== 'present') {
-        const endYear = parseInt(exp.endDate.split(' ')[1]);
+        const endYear = parseInt(exp.endDate.split(' ').pop());
         if (!isNaN(endYear)) years.add(endYear);
       } else {
         // If 'Present', add current year
@@ -455,8 +445,8 @@ const Experience = () => {
             isFiltering ? "opacity-50 scale-98" : "opacity-100 scale-100"
           )}
         >
-          {/* Fixed Year Indicators */}
-          <div className="sticky top-20 h-0 z-10 pointer-events-none">
+          {/* Fixed Year Indicators (hidden on phones, where it would cover the full-width cards) */}
+          <div className="sticky top-20 h-0 z-10 pointer-events-none hidden md:block">
             <div className="absolute left-1/2 transform -translate-x-1/2 bg-button-bg/10 shadow-sm border border-button-bg/20 rounded-full px-4 py-1 text-sm font-medium text-text transition-all duration-300">
               {/* If the visible year is the current year or any item has 'Present' as end date, show 'Present (YEAR)' */}
               {visibleYear === new Date().getFullYear() ? 
@@ -470,8 +460,8 @@ const Experience = () => {
           {/* Timeline items */}
           {filteredExperiences.map((exp, index) => (
             <div 
-              key={`${exp.organization}-${exp.title}`}
-              data-year={exp.endDate === 'Present' ? new Date().getFullYear() : parseInt(exp.startDate.split(' ')[1]) || new Date().getFullYear()}
+              key={`${exp.organization}-${exp.title}-${exp.startDate}`}
+              data-year={exp.endDate === 'Present' ? new Date().getFullYear() : parseInt(exp.startDate.split(' ').pop()) || new Date().getFullYear()}
               className={cn(
                 "timeline-item relative mb-12 transition-all duration-500 ease-in-out",
                 // Force education to right, work to left, others follow their set side
@@ -555,6 +545,26 @@ const Experience = () => {
                     <p className="text-subt line-clamp-2">
                       {exp.description[0]}
                     </p>
+
+                    {exp.integrations && (
+                      <div className="mt-4 border-t border-button-bg/20 pt-4">
+                        <p className="mb-3 text-sm font-medium text-text">Integrations include</p>
+                        <ul className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3">
+                          {exp.integrations.map((item) => (
+                            <li key={item.name} className="flex min-h-12 flex-col items-center justify-center gap-1 text-center">
+                              {item.logo ? (
+                                <img src={item.logo} alt={item.name} loading="lazy" className="h-7 w-auto max-w-full object-contain" />
+                              ) : (
+                                <span className="font-semibold text-text">{item.name}</span>
+                              )}
+                              {item.caption && (
+                                <span aria-hidden="true" className="text-xs text-subt">{item.caption}</span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 </HoverCardTrigger>
                 
