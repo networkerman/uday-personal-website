@@ -294,7 +294,7 @@ const mood={};
 
 /* ---------- the camera ---------- */
 const stage=$('#stage'),trip=$('#trip'),C=[0,1,2,3,4].map(i=>$('#c'+i)),SLOT=[null,...[0,1,2,3].map(i=>$('#s'+i))];
-const DESK=[[320,600,600],[900,600,690],[900,600,690],[920,620,700],[760,590,650]],LOW=[352,404,424,430,396];
+const DESK=[[320,600,600],[900,600,690],[900,600,690],[920,620,700],[760,590,650]],LOW=[388,404,424,430,396];
 const B=[['hello',0,.4],['personal',0,.9],['trigger',0,1],['shapes',0,.9],['journey',1,1.4],['shop',2,1],['bank',2,1],['system',3,.8],['plugins',3,1.3],['launch',3,1.5],['reply',4,.5]].map(([id,lv,hold])=>({id,lv,hold}));
 {let p=0;B.forEach((b,i)=>{b.a=p;b.z=p+=b.hold;if(B[i+1]&&B[i+1].lv!==b.lv)p+=1})}
 const SCENE=['One message','One journey','One business','The whole system','The reply'],LINE=['It starts with one message','One journey, for the people who didn’t answer','One business, on one screen','The whole system. Director of Products, 2026 to now','The reply'];
