@@ -87,7 +87,7 @@ const Experience = () => {
       integrations: onextelIntegrations
     },
     {
-      title: "Senior Growth Product Manager",
+      title: "Senior Product Manager",
       organization: "Netcore Cloud",
       startDate: "May 2024",
       endDate: "May 2026",
@@ -477,7 +477,7 @@ const Experience = () => {
           {/* Timeline items */}
           {filteredExperiences.map((exp, index) => (
             <div 
-              key={`${exp.organization}-${exp.title}`}
+              key={`${exp.organization}-${exp.title}-${exp.startDate}`}
               data-year={exp.endDate === 'Present' ? new Date().getFullYear() : parseInt(exp.startDate.split(' ').pop()) || new Date().getFullYear()}
               className={cn(
                 "timeline-item relative mb-12 transition-all duration-500 ease-in-out",
