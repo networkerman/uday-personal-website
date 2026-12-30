@@ -140,6 +140,7 @@ const Experience = () => {
       endDate: "Mar 2023",
       description: [
         "Built a scalable Journey Automation Platform integrating WhatsApp, Viber, RCS, and Zalo",
+        "Grew WhatsApp revenue from ₹24 CR to ₹52 CR ARR by 2023, with double-digit quarter-on-quarter growth",
         "Led integration of WhatsApp into the Campaign Module and delivered interactive features",
         "Rolled out deflector APIs and attribution dashboards"
       ],
@@ -148,8 +149,8 @@ const Experience = () => {
       type: "work",
       location: "Gurugram, Haryana, India",
       metrics: [
-        { value: '₹45 CR', label: 'ARR Impact', icon: <BadgeIndianRupee className="h-4 w-4" /> },
-        { value: '18%', label: 'QoQ Growth', icon: <Target className="h-4 w-4" /> }
+        { value: '₹52 CR', label: 'WhatsApp ARR, 2023', icon: <BadgeIndianRupee className="h-4 w-4" /> },
+        { value: 'Double-digit', label: 'QoQ Growth', icon: <Target className="h-4 w-4" /> }
       ]
     },
     {
@@ -235,12 +236,12 @@ const Experience = () => {
       location: "Pune, Maharashtra, India"
     },
     {
-      title: "B.Tech, Computer Engineering",
+      title: "B.Tech, Electronics and Computer Sciences",
       organization: "Vishwakarma Institute of Information Technology",
       startDate: "Aug 2013",
       endDate: "May 2017",
-      description: ["Graduated with distinction, focusing on computer engineering and network security."],
-      skills: ["Computer Engineering", "Network Security", "Programming"],
+      description: ["Graduated with distinction in Electronics and Computer Sciences."],
+      skills: ["Electronics and Computer Sciences", "Network Security", "Programming"],
       side: "left",
       type: "education",
       location: "Pune, Maharashtra, India"

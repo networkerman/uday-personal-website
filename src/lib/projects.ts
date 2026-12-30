@@ -62,7 +62,7 @@ export const projects: Project[] = [
     heroLabel: 'Content Editor',
     problem: 'Creating rich, personalized WhatsApp campaigns required navigating multiple editors and complex template management, slowing down campaign velocity for marketing teams.',
     solution: 'Built a unified content editor for WhatsApp that brings template management, personalization, and preview into a single, flexible interface — enabling teams to launch richer messages faster.',
-    impact: 'Accelerated WhatsApp campaign creation velocity and improved message engagement through better content personalization, directly contributing to WhatsApp-led marketing revenue growth from ₹24 CR to ₹75 Lakh+ MRR.',
+    impact: 'Accelerated WhatsApp campaign creation velocity and improved message engagement through better content personalization.',
     whatWeShipped: [
       'Unified content editor for WhatsApp campaigns',
       'Flexible personalization with real-time preview',
