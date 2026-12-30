@@ -4,6 +4,16 @@ A modern, responsive portfolio website showcasing professional experience, proje
 
 **Live URL**: https://www.udchowdhury.me
 
+## The home page
+
+This branch holds version three of "Follow one message", kept to compare. The story grows from a message to a journey, a shop, a bank and a platform, with a journey editor people can drag.
+
+- `index.html`: page details, share preview and the page's markup
+- `src/site/style.css`: styles
+- `src/site/main.js`: the demos, in plain JavaScript
+
+Visitors who ask for less motion get a still page. The earlier React page is still in `src/` and is no longer loaded.
+
 ## ✨ Recent Updates
 
 ### 🎥 Projects Section Enhancement
