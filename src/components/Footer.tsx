@@ -42,7 +42,7 @@ const Footer = () => {
             <ul className="space-y-2">
               <li>
                 <a 
-                  href="https://www.linkedin.com/in/udayan-PM/" 
+                  href="https://www.linkedin.com/in/udayan-pm/" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="flex items-center text-sm text-subt hover:text-accent transition-colors"

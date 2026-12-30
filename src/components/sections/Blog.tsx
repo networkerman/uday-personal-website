@@ -28,7 +28,7 @@ const Blog = () => {
               
               <Button asChild variant="outline" className="mt-6 px-5 py-3 text-sm font-medium">
                 <a 
-                  href="https://www.linkedin.com/in/udayan-PM/" 
+                  href="https://www.linkedin.com/in/udayan-pm/" 
                   target="_blank" 
                   rel="noopener noreferrer"
                 >

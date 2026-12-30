@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
     "Customer Engagement"
   ],
   social: {
-    linkedin: "https://www.linkedin.com/in/udayan-das-chowdhury",
+    linkedin: "https://www.linkedin.com/in/udayan-pm/",
     github: "https://github.com/networkerman",
     twitter: "https://twitter.com/udayan_das"
   }

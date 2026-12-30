@@ -84,8 +84,8 @@ const Contact = () => {
     {
       icon: <Linkedin className="h-5 w-5 text-accent" />,
       label: 'LinkedIn',
-      value: 'linkedin.com/in/udayan-PM',
-      link: 'https://www.linkedin.com/in/udayan-PM/'
+      value: 'linkedin.com/in/udayan-pm',
+      link: 'https://www.linkedin.com/in/udayan-pm/'
     },
     {
       icon: <MapPin className="h-5 w-5 text-accent" />,
